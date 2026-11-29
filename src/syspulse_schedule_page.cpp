@@ -22,7 +22,7 @@ struct SchedulePage::Impl {
     QVector<QPushButton*> buttons;bool busy=false;QString observed="Automation not checked";QVector<QStringList> steps;bool changing=false;bool requestedEnabled=false;
     Impl(SchedulePage* page):q(page){
         q->setObjectName("diagnosticSchedule");auto* layout=new QVBoxLayout(q);auto* note=new QLabel("Schedule only the fixed read-only Health Check presets as your normal user. Reports are saved locally as owner-only summaries. Persistent timers catch up missed runs at user-manager startup; nothing is enabled until you review and confirm.");note->setWordWrap(true);layout->addWidget(note);
-        auto* form=new QFormLayout;preset=new QComboBox;preset->setObjectName("schedulePreset");for(const auto& s:QStringList{"balanced","storage","logs","all"})preset->addItem(s,s);
+        auto* form=new QFormLayout;preset=new QComboBox;preset->setObjectName("schedulePreset");for(const auto& s:QStringList{"balanced","storage","logs","all","performance","hardware","input"})preset->addItem(s,s);
         cadence=new QComboBox;cadence->setObjectName("scheduleCadence");for(const auto& s:QStringList{"hourly","daily","weekly"})cadence->addItem(s,s);cadence->setCurrentIndex(1);
         hour=new QSpinBox;hour->setObjectName("scheduleHour");hour->setRange(0,23);hour->setValue(10);minute=new QSpinBox;minute->setObjectName("scheduleMinute");minute->setRange(0,59);
         weekday=new QComboBox;weekday->setObjectName("scheduleWeekday");weekday->addItems({"Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"});

@@ -30,7 +30,10 @@ HealthDialog::HealthDialog(QWidget* parent,int timeoutMs):QDialog(parent),timeou
     auto* notice=new QLabel("Choose diagnostics and review their exact commands below. Nothing runs until you select Run selected checks. Results may contain private machine information. Completion is not a guarantee that the system is healthy."); notice->setWordWrap(true); layout->addWidget(notice);
     presets_=new QComboBox; presets_->setObjectName("healthPreset"); presets_->setAccessibleName("Health check preset");
     presets_->addItem("Choose a preset…",""); presets_->addItem("Balanced · Storage, memory and services","balanced");
-    presets_->addItem("Storage · Space and devices","storage"); presets_->addItem("Logs · Services, kernel and system warnings","logs"); presets_->addItem("All six diagnostics","all");
+    presets_->addItem("Storage · Space and devices","storage"); presets_->addItem("Logs · Services, kernel and system warnings","logs"); presets_->addItem("All six core diagnostics","all");
+    presets_->addItem("Performance · Native CPU, memory, pressure and I/O","performance");
+    presets_->addItem("Hardware · Native CPU, disks, USB and input","hardware");
+    presets_->addItem("Input · Kernel devices and boot parameters","input");
     layout->addWidget(presets_);
     const auto ids=healthActions(); tasks_=new QTableWidget(ids.size(),2); tasks_->setObjectName("healthTasks");
     tasks_->setAccessibleName("Health check diagnostics"); tasks_->setHorizontalHeaderLabels({"Include diagnostic","Status"});
@@ -105,7 +108,7 @@ void HealthDialog::prepareIncomplete() {
 void HealthDialog::review() {
     if(started_) return;
     const auto ids=selected(); QStringList commands; bool ready=!ids.isEmpty();
-    for(const auto& id:ids) {const auto& tool=action(id); commands.append(tool.title+"\n"+preview(tool.command)); ready=ready && unavailable(tool).isEmpty();}
+    for(const auto& id:ids) {const auto& tool=action(id); commands.append(tool.title+"\n"+preview(unavailable(tool).isEmpty()?executionCommand(tool):tool.command)); ready=ready && unavailable(tool).isEmpty();}
     {const QSignalBlocker block(tasks_); for(int row=0;row<tasks_->rowCount();++row) {
         const auto id=tasks_->item(row,0)->data(Qt::UserRole).toString(); const auto problem=unavailable(action(id));
         tasks_->item(row,1)->setText(problem.isEmpty()?(ids.contains(id)?"Ready · Read only":"Not selected"):problem);

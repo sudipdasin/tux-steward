@@ -72,7 +72,7 @@ QString HistoryDialog::toolFor(int index) const {
     const auto& result=snapshot_[index]; QString id;
     for(const auto& tool:tux::actions()) {
         auto command=tool.command; if(tool.admin) command.prepend("pkexec");
-        bool matches=command==result.command;
+        bool matches=command==result.command||resultMatches(tool,result);
         if(tool.admin) {
             const auto target=trustedSystemExecutable(tool.command.first());
             const auto authorization=trustedSystemExecutable("pkexec");

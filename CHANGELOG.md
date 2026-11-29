@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.2.0-beta.1 — 2026-11-30
+
+- Replace 15 utility-backed diagnostics with direct C++ kernel/sysfs readers, retaining the full 57-tool catalog and original maintenance controls.
+- Add structured native CLI inspection, exact 64-bit counters, bounded scans, process identity checks, reset-aware I/O rates and verified unlinked-file detection.
+- Pin native helper execution to the complete package; add explicit native capability labels and preserve reviewed execution, cancellation and summary privacy.
+- Add reviewed Performance, Hardware and Input presets. Preserve existing `all` schedules at their original six diagnostics.
+- Extend parser, file-boundary, live CLI, hostile-PATH, native preset and real-user-timer verification. Actual executed results are recorded separately.
+
 ## 3.1.0-rc.2 — 2026-11-29
 
 - Reviewed all 35 supplied Computer Maintenance inputs, identified 28 unique contents and recorded a privacy-preserving source inventory.

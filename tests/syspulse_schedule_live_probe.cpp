@@ -33,11 +33,12 @@ int main(int argc,char** argv){QApplication app(argc,argv);app.setApplicationNam
     const int before=syspulse::readHistory(syspulse::historyDirectory()).size();
     syspulse::Window window(false);window.show();window.navigate("schedules");
     auto* scheduler=static_cast<syspulse::SchedulePage*>(window.findChild<QWidget*>("diagnosticSchedule"));check(scheduler,"native diagnostic scheduler is embedded");
-    window.findChild<QComboBox*>("schedulePreset")->setCurrentText("storage");window.findChild<QSpinBox*>("scheduleHour")->setValue((QTime::currentTime().hour()+1)%24);
+    window.findChild<QComboBox*>("schedulePreset")->setCurrentText("input");window.findChild<QSpinBox*>("scheduleHour")->setValue((QTime::currentTime().hour()+1)%24);
     confirm();window.findChild<QPushButton*>("enableSchedule")->click();wait([&]{return !scheduler->isBusy();});
     std::cout<<window.findChild<QLabel*>("scheduleStatus")->text().toStdString()<<'\n';
     check(scheduler->automationSummary().contains("active / enabled"),"UI confirms actual enabled and active timer");
     check(ctl({"--user","show","syspulse-diagnostics.timer","--property=NextElapseUSecRealtime","--value"}).trimmed().size()>0,"real timer has a next scheduled run");
+    check(ctl({"--user","show","syspulse-diagnostics.service","--property=ExecStart","--value"}).contains("--preset input"),"real user-manager service uses the reviewed native input preset");
     ctl({"--user","start","syspulse-diagnostics.service"});
     const auto state=ctl({"--user","show","syspulse-diagnostics.service","--property=Result,ExecMainStatus","--no-pager"});
     check(state.contains("Result=success")&&state.contains("ExecMainStatus=0"),"installed diagnostic helper completed under the real user manager");

@@ -1,14 +1,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "tux/health.hpp"
+#include "tux/native_diagnostics.hpp"
 #include <QSet>
 #include <stdexcept>
 namespace tux {
-QStringList healthActions() { return {"storage","memory","devices","failed","kernel","journal"}; }
+QStringList healthActions() { return QStringList{"storage","memory","devices","failed","kernel","journal"}+native::ids(); }
 QStringList healthPreset(const QString& id) {
     if(id=="balanced") return {"storage","memory","devices","failed"};
     if(id=="storage") return {"storage","devices"};
     if(id=="logs") return {"failed","kernel","journal"};
-    if(id=="all") return healthActions();
+    // This legacy preset is intentionally frozen: an existing timer must not gain tasks.
+    if(id=="all") return {"storage","memory","devices","failed","kernel","journal"};
+    if(id=="performance") return {"cpu-details","swap-details","vm-tuning","memory-pressure","io-pressure","disk-io","process-io"};
+    if(id=="hardware") return {"cpu-details","disk-queue","usb-topology","input-kernel"};
+    if(id=="input") return {"input-kernel","keyboard-boot"};
     throw std::invalid_argument("Unknown health preset.");
 }
 QStringList incompleteHealthActions(const QStringList& plan,const QVector<Result>& results) {
@@ -20,7 +25,7 @@ QStringList incompleteHealthActions(const QStringList& plan,const QVector<Result
     QSet<QString> completed;
     for(const auto& result:results) {
         QString matched;
-        for(const auto& id:plan) {const auto& tool=action(id); if(tool.title==result.action && tool.command==result.command) matched=id;}
+        for(const auto& id:plan) {const auto& tool=action(id); if(resultMatches(tool,result)) matched=id;}
         if(matched.isEmpty() || recorded.contains(matched)) throw std::invalid_argument("Results do not match the reviewed plan.");
         recorded.insert(matched); if(result.code==0 && !result.cancelled) completed.insert(matched);
     }

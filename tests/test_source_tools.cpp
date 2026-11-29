@@ -144,6 +144,7 @@ int main(int argc, char** argv) {
         QVector<tux::Result> results;
         for (const auto& id : imported) {
             const auto& tool = tux::action(id);
+            if(tool.native) continue; // Native readers have independent kernel/fixture/CLI tests.
             require(tux::unavailable(tool).isEmpty(), "availability detects each optional helper");
             const auto result = tux::execute(id, false, 5000);
             require(result.code == 0 && result.action == tool.title && result.command == tool.command,
@@ -153,24 +154,24 @@ int main(int argc, char** argv) {
             results.append(result);
         }
         qputenv("SYSPULSE_SOURCE_FAIL", "1");
-        const auto failure = tux::execute("keyboard-boot", false, 5000);
+        const auto failure = tux::execute("brave-package", false, 5000);
         require(failure.code == 23 && failure.output.contains("unsupported-interface"), "permission and unsupported-interface errors remain failures");
         qunsetenv("SYSPULSE_SOURCE_FAIL");
         std::atomic_bool cancelled{true};
         const auto stopped = tux::execute("disk-io", false, 5000, {}, &cancelled);
         require(stopped.cancelled && stopped.code == 130, "sampling diagnostics honor cancellation");
-        require(QFile::remove(directory.filePath("iostat")), "remove optional fixture helper");
-        require(tux::unavailable(tux::action("disk-io")).contains("Missing dependency: iostat"),
-                "missing optional sysstat tools are reported without installing anything");
+        require(QFile::remove(directory.filePath("dpkg-query")), "remove optional fixture helper");
+        require(tux::unavailable(tux::action("brave-package")).contains("Missing dependency: dpkg-query"),
+                "missing external package tools are reported without installing anything");
         bool rejected = false;
-        try { tux::execute("disk-io", false, 5000); } catch (const std::exception&) { rejected = true; }
+        try { tux::execute("brave-package", false, 5000); } catch (const std::exception&) { rejected = true; }
         require(rejected, "missing dependencies cannot manufacture a successful outcome");
         qputenv("PATH", path);
         qunsetenv("SYSPULSE_SOURCE_FIXTURE");
         const auto summary = QJsonDocument(tux::sessionReport(results)).toJson();
         require(!summary.contains("/proc/") && !summary.contains("/etc/brave/") && !summary.contains("--showformat") &&
                 !summary.contains("command") && !summary.contains("output"), "new detailed output and commands cannot leak through summary export");
-        require(tux::sessionReport(results).value("results").toArray().size() == imported.size(), "every new result is supported by the summary allowlist");
+        require(tux::sessionReport(results).value("results").toArray().size() == imported.size()-15, "every external source result is supported by the summary allowlist");
         std::cout << checks << " source integration, literal argument, review, privacy and failure checks passed\n";
     } catch (const std::exception& error) {
         std::cerr << error.what() << '\n';

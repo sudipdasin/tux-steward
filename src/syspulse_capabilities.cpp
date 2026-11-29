@@ -56,8 +56,8 @@ void CapabilitiesPanel::refresh() {
     for (int row = 0; row < snapshot_.size(); ++row) {
         const auto& item = snapshot_[row];
         table_->setItem(row, 0, new QTableWidgetItem(item.title)); table_->setItem(row, 1, new QTableWidgetItem(item.group));
-        table_->setItem(row, 2, new QTableWidgetItem(item.problem.isEmpty() ? "Dependencies found" : "Unavailable"));
-        table_->setItem(row, 3, new QTableWidgetItem(!item.problem.isEmpty() ? item.problem : item.experimental ? "Experimental change · In-app review required" : "Read-only · Permissions and session still apply"));
+        table_->setItem(row, 2, new QTableWidgetItem(item.problem.isEmpty() ? (tux::action(item.id).native ? "Native helper found" : "Dependencies found") : "Unavailable"));
+        table_->setItem(row, 3, new QTableWidgetItem(!item.problem.isEmpty() ? item.problem : item.experimental ? "Experimental change · In-app review required" : tux::action(item.id).native ? "Native C++ · Read only · Kernel support and permissions still apply" : "Read-only · Permissions and session still apply"));
         if (item.id == selected) table_->setCurrentCell(row, 0);
     }
     checkedAt_ = QDateTime::currentDateTime().toString("HH:mm:ss");
@@ -69,7 +69,7 @@ void CapabilitiesPanel::filter() {
     for (int row = 0; row < snapshot_.size(); ++row) {
         const auto& item = snapshot_[row];
         if (item.problem.isEmpty()) ++available;
-        const auto text = item.title + ' ' + item.group + ' ' + item.problem + (item.problem.isEmpty() ? " dependencies found" : " unavailable");
+        const auto text = item.title + ' ' + item.group + ' ' + item.problem + (tux::action(item.id).native ? " native c++" : "") + (item.problem.isEmpty() ? " dependencies found" : " unavailable");
         bool match = true; for (const auto& word : words) if (!text.contains(word, Qt::CaseInsensitive)) match = false;
         table_->setRowHidden(row, !match); if (match) ++visible;
     }

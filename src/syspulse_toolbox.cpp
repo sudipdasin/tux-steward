@@ -33,6 +33,7 @@ namespace {
 constexpr int HistoryLimit = 20;
 
 QStringList reviewCommand(const tux::Action& tool,bool fixture) {
+    if(tool.native&&!fixture){try{return tux::executionCommand(tool);}catch(const std::exception&){return tool.command;}}
     auto command=tool.command;
     if(!tool.admin)return command;
     if(!fixture) {

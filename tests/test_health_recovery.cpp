@@ -6,12 +6,12 @@
 #include <stdexcept>
 int main(int argc,char** argv) {
     QCoreApplication app(argc,argv);
-    for(const auto& preset:QStringList{"balanced","storage","logs","all"}) {
+    for(const auto& preset:QStringList{"balanced","storage","logs","all","performance","hardware","input"}) {
         const auto ids=tux::healthPreset(preset); QSet<QString> seen;
         if(ids.isEmpty()) return 1;
         for(const auto& id:ids) {if(!tux::healthActions().contains(id) || seen.contains(id) || tux::action(id).admin || tux::action(id).changes) return 2; seen.insert(id);}
     }
-    if(tux::healthPreset("storage")!=QStringList{"storage","devices"} || tux::healthPreset("all")!=tux::healthActions()) return 3;
+    if(tux::healthPreset("storage")!=QStringList{"storage","devices"} || tux::healthPreset("all")!=QStringList{"storage","memory","devices","failed","kernel","journal"}) return 3;
     bool refused=false; try{tux::healthPreset("arbitrary-command");}catch(const std::invalid_argument&){refused=true;} if(!refused) return 4;
     const auto plan=tux::healthPreset("balanced");
     auto result=[](const QString& id,int code){tux::Result r; const auto& tool=tux::action(id);r.action=tool.title;r.command=tool.command;r.code=code;return r;};

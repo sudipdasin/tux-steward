@@ -40,6 +40,9 @@ int main(int argc, char** argv) {
         search->setText("fixture-df"); int visible = 0;
         for (int row = 0; row < table->rowCount(); ++row) if (!table->isRowHidden(row)) ++visible;
         require(visible == 1 && summary->text().startsWith(QString("1 of %1").arg(toolCount)), "search includes missing dependency explanations");
+        search->setText("native c++"); visible=0;
+        for(int row=0;row<table->rowCount();++row)if(!table->isRowHidden(row)){++visible;require(table->item(row,3)->text().contains("Native C++"),"native scope is explicit");}
+        require(visible==15,"native capabilities can be filtered independently of external tools");
         search->setText("no-such-tool"); require(!inspect->isEnabled(), "hidden selection cannot activate a different tool");
         search->clear(); table->setCurrentCell(3, 0); refresh->click();
         require(table->currentRow() == 3 && probes == 2 * toolCount, "explicit refresh preserves tool identity and uses one probe per tool");

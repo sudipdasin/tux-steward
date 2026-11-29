@@ -178,8 +178,7 @@ void Window::review(int index) {
     if (busy_) return;
     const auto tool=tux::actions()[index]; const auto problem=unavailable(tool);
     if (!problem.isEmpty()) { QMessageBox::warning(this,tool.title,problem); return; }
-    auto command=tool.command;
-    if (tool.admin) {command[0]=trustedSystemExecutable(command.first());command.prepend(trustedSystemExecutable("pkexec"));}
+    const auto command=executionCommand(tool);
     QMessageBox dialog(QMessageBox::Question,tool.title,tool.description,QMessageBox::Ok|QMessageBox::Cancel,this);
     dialog.setTextFormat(Qt::PlainText);
     dialog.setInformativeText("Command:\n"+preview(command)+"\n\n"+(tool.changes?"This action changes your system. Continue?":"Run this diagnostic?"));

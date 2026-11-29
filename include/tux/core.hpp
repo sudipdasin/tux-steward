@@ -14,6 +14,7 @@ struct Action {
     QString id, group, title, description;
     QStringList command;
     bool changes=false, admin=false, x11=false;
+    bool native=false;
 };
 struct Result {
     QString action;
@@ -30,6 +31,8 @@ const QVector<Action>& actions();
 QJsonObject sessionReport(const QVector<Result>& results, bool includeDetails = false);
 const Action& action(const QString& id);
 QString unavailable(const Action& tool);
+QStringList executionCommand(const Action& tool);
+bool resultMatches(const Action& tool,const Result& result);
 bool matches(const Action& tool, const QString& query);
 QString preview(const QStringList& command);
 using Output = std::function<void(const QByteArray&)>;

@@ -1,5 +1,10 @@
 #include "tux/core.hpp"
 #include "tux/trusted_command.hpp"
+#include "tux/native_diagnostics.hpp"
+#include <QCoreApplication>
+#include <QFileInfo>
+#include <QDir>
+#include <unistd.h>
 #include <QJsonArray>
 #include <QRegularExpression>
 #include <QStandardPaths>
@@ -45,26 +50,26 @@ const QVector<Action>& actions() {
         {"boot-time", "Diagnostics", "Boot timing", "Inspect measured system boot timing when systemd provides it.", {"systemd-analyze", "time"}, false, false, false},
         // Reviewed Computer Maintenance sources. Keep every command read-only,
         // finite and independent of the source scripts' machine-specific defaults.
-        {"cpu-details", "Performance", "CPU capabilities", "Inspect CPU topology, instruction flags and frequency information before investigating browser crashes. A flag list does not establish a crash cause.", {"lscpu"}, false, false, false},
-        {"swap-details", "Performance", "Swap devices & priorities", "Inspect active swap devices, sizes and priorities, including zRAM. Device paths remain local unless detailed output is explicitly exported.", {"swapon", "--show", "--bytes"}, false, false, false},
-        {"vm-tuning", "Performance", "Current memory tuning", "Read current swap, cache and dirty-page settings. These values are observations, not a universal tuning recommendation; no sysctl is changed.", {"sysctl", "vm.swappiness", "vm.page-cluster", "vm.vfs_cache_pressure", "vm.dirty_ratio", "vm.dirty_background_ratio", "vm.dirty_bytes", "vm.dirty_background_bytes"}, false, false, false},
-        {"memory-pressure", "Performance", "Memory pressure", "Read kernel memory stall counters. Pressure stall information may be unavailable on this kernel.", {"cat", "/proc/pressure/memory"}, false, false, false},
-        {"io-pressure", "Storage", "I/O pressure", "Read kernel I/O stall counters without waking or reconfiguring a selected drive. Pressure stall information may be unavailable.", {"cat", "/proc/pressure/io"}, false, false, false},
-        {"hugepage-status", "Performance", "Transparent huge page settings", "Read the kernel's current huge-page and defragmentation modes. Unsupported kernel interfaces report their actual error; no mode is changed.", {"cat", "/sys/kernel/mm/transparent_hugepage/enabled", "/sys/kernel/mm/transparent_hugepage/defrag"}, false, false, false},
-        {"mglru-status", "Performance", "Multi-generation LRU status", "Read the kernel's multi-generation page-reclaim setting when supported. This does not enable it or promise a performance gain.", {"cat", "/sys/kernel/mm/lru_gen/enabled"}, false, false, false},
-        {"disk-queue", "Storage", "Disk transport & scheduler", "Inspect device transport, rotational state, current I/O scheduler and read-ahead. No device name is assumed and no queue setting is written.", {"lsblk", "--nodeps", "-o", "NAME,SIZE,ROTA,TRAN,SCHED,RA"}, false, false, false},
+        {"cpu-details", "Performance", "CPU capabilities", "Read CPU topology, instruction flags and current CPU information directly from kernel interfaces. A flag list does not establish a crash cause.", {"syspulse-diagnostic", "--inspect", "cpu-details", "--json"}, false, false, false, true},
+        {"swap-details", "Performance", "Swap devices & priorities", "Inspect active swap devices, sizes and priorities, including zRAM. Device paths remain local unless detailed output is explicitly exported.", {"syspulse-diagnostic", "--inspect", "swap-details", "--json"}, false, false, false, true},
+        {"vm-tuning", "Performance", "Current memory tuning", "Read current swap, cache and dirty-page settings. These values are observations, not a universal tuning recommendation; no sysctl is changed.", {"syspulse-diagnostic", "--inspect", "vm-tuning", "--json"}, false, false, false, true},
+        {"memory-pressure", "Performance", "Memory pressure", "Read kernel memory stall counters. Pressure stall information may be unavailable on this kernel.", {"syspulse-diagnostic", "--inspect", "memory-pressure", "--json"}, false, false, false, true},
+        {"io-pressure", "Storage", "I/O pressure", "Read kernel I/O stall counters without waking or reconfiguring a selected drive. Pressure stall information may be unavailable.", {"syspulse-diagnostic", "--inspect", "io-pressure", "--json"}, false, false, false, true},
+        {"hugepage-status", "Performance", "Transparent huge page settings", "Read the kernel's current huge-page and defragmentation modes. Unsupported kernel interfaces report their actual error; no mode is changed.", {"syspulse-diagnostic", "--inspect", "hugepage-status", "--json"}, false, false, false, true},
+        {"mglru-status", "Performance", "Multi-generation LRU status", "Read the kernel's multi-generation page-reclaim setting when supported. This does not enable it or promise a performance gain.", {"syspulse-diagnostic", "--inspect", "mglru-status", "--json"}, false, false, false, true},
+        {"disk-queue", "Storage", "Disk transport & scheduler", "Inspect device transport, rotational state, current I/O scheduler and read-ahead. No device name is assumed and no queue setting is written.", {"syspulse-diagnostic", "--inspect", "disk-queue", "--json"}, false, false, false, true},
         {"disk-inodes", "Storage", "Filesystem inode usage", "Inspect inode exhaustion separately from free disk space. Mounted paths may appear in local details.", {"df", "-hi"}, false, false, false},
-        {"disk-io", "Storage", "Disk I/O sample", "Collect two device I/O reports one second apart using optional sysstat tools. The first report covers time since boot; the next covers the interval. This is not a physical drive health test.", {"iostat", "-dx", "1", "2"}, false, false, false},
-        {"process-io", "Storage", "Process I/O sample", "Collect three one-second process I/O samples using optional sysstat tools. Permissions can hide other users' activity. Process names remain local by default.", {"pidstat", "-d", "1", "3"}, false, false, false},
-        {"deleted-open-files", "Storage", "Deleted files still open", "Inspect unlinked files still held open by visible processes. This does not close handles, terminate applications or reclaim space. Details can contain private file paths.", {"lsof", "-nP", "+L1"}, false, false, false},
-        {"usb-topology", "Storage", "USB topology & link speeds", "Inspect negotiated USB link speeds and device topology with optional usbutils. Link speed is not measured storage throughput.", {"lsusb", "-t"}, false, false, false},
+        {"disk-io", "Storage", "Disk I/O sample", "Sample kernel disk counters over one second in native C++. Per-device rates include partitions; overlapping devices must not be summed. This is not a physical drive health test.", {"syspulse-diagnostic", "--inspect", "disk-io", "--json"}, false, false, false, true},
+        {"process-io", "Storage", "Process I/O sample", "Sample storage I/O counters over one second for visible processes in native C++. Permission gaps, process exits and scan limits are reported. Process names remain local by default.", {"syspulse-diagnostic", "--inspect", "process-io", "--json"}, false, false, false, true},
+        {"deleted-open-files", "Storage", "Deleted files still open", "Inspect unlinked files still held open by visible processes. This does not close handles, terminate applications or reclaim space. Details can contain private file paths.", {"syspulse-diagnostic", "--inspect", "deleted-open-files", "--json"}, false, false, false, true},
+        {"usb-topology", "Storage", "USB topology & link speeds", "Read USB topology and negotiated link speeds directly from sysfs in native C++. Serial numbers are not read. Link speed is not measured storage throughput.", {"syspulse-diagnostic", "--inspect", "usb-topology", "--json"}, false, false, false, true},
         {"brave-package", "Desktop", "Brave package version", "Inspect the native Debian Brave package version and installation status without launching the browser. Flatpak, Snap and unpacked copies are outside this check.", {"dpkg-query", "--show", "--showformat=${binary:Package}\t${Version}\t${db:Status-Status}\n", "brave-browser"}, false, false, false},
         {"held-packages", "Security", "Held package updates", "List APT package holds, including a possible Brave hold left by a legacy script. No hold is added or removed and repositories are not contacted.", {"apt-mark", "showhold"}, false, false, false},
         {"brave-updater-units", "Desktop", "Brave service & timer files", "Inspect matching system service and timer file states, including disabled or masked units when present. Package-manager updates and other installation methods are separate.", {"systemctl", "list-unit-files", "--no-pager", "--", "brave*.service", "brave*.timer"}, false, false, false},
-        {"brave-policy-files", "Desktop", "Brave managed policy files", "List native Linux managed-policy JSON filenames only. A missing directory is reported; file presence does not prove valid or applied policy. Review effective settings in brave://policy yourself. No browser profile is read.", {"find", "/etc/brave/policies/managed", "-maxdepth", "1", "-type", "f", "-name", "*.json", "-printf", "%f\n"}, false, false, false},
+        {"brave-policy-files", "Desktop", "Brave managed policy files", "List native Linux managed-policy JSON filenames only. A missing directory is reported; file presence does not prove valid or applied policy. Review effective settings in brave://policy yourself. No browser profile is read.", {"syspulse-diagnostic", "--inspect", "brave-policy-files", "--json"}, false, false, false, true},
         {"hdd-standby-state", "Storage", "Legacy HDD standby service", "Inspect whether the legacy hdd-standby.service exists and its current state. Does not create, start, enable or stop the service, issue hdparm commands, or select a disk.", {"systemctl", "show", "--no-pager", "--property=LoadState,ActiveState,SubState,UnitFileState", "--", "hdd-standby.service"}, false, false, false},
-        {"input-kernel", "Input", "Kernel input devices", "Read kernel input-device discovery, including keyboards. Hardware identifiers may appear in local details. No device is disabled.", {"cat", "/proc/bus/input/devices"}, false, false, false},
-        {"keyboard-boot", "Input", "Keyboard boot parameters", "Inspect this boot's kernel parameters, including existing i8042 options. Output may include device identifiers. Does not edit GRUB or require a reboot.", {"cat", "/proc/cmdline"}, false, false, false},
+        {"input-kernel", "Input", "Kernel input devices", "Read kernel input-device discovery, including keyboards. Hardware identifiers may appear in local details. No device is disabled.", {"syspulse-diagnostic", "--inspect", "input-kernel", "--json"}, false, false, false, true},
+        {"keyboard-boot", "Input", "Keyboard boot parameters", "Inspect this boot's kernel parameters, including existing i8042 options. Output may include device identifiers. Does not edit GRUB or require a reboot.", {"syspulse-diagnostic", "--inspect", "keyboard-boot", "--json"}, false, false, false, true},
         {"screenshot-bindings", "Desktop", "XFCE screenshot & keyboard shortcuts", "Inspect existing XFCE shortcuts to investigate screenshot bindings. Requires the desktop's configuration session; commands and paths may appear locally. No shortcut or capture wrapper is changed.", {"xfconf-query", "-c", "xfce4-keyboard-shortcuts", "--list", "--verbose"}, false, false, false},
         {"compositor-status", "Desktop", "XFCE compositor state", "Read the current XFCE compositor setting before deciding whether to change it. Requires access to the desktop's configuration session.", {"xfconf-query", "-c", "xfwm4", "-p", "/general/use_compositing"}, false, false, false},
     };
@@ -74,7 +79,34 @@ const Action& action(const QString& id) {
     for (const auto& tool : actions()) if (tool.id==id) return tool;
     throw std::invalid_argument("Unknown tool identifier");
 }
+QStringList executionCommand(const Action& tool) {
+    auto command=tool.command;
+    if(tool.native) {
+        if(!native::supports(tool.id)||tool.changes||tool.admin||tool.x11)
+            throw std::runtime_error("Invalid native diagnostic catalog entry.");
+        const auto dir=QFileInfo(QCoreApplication::applicationDirPath()).canonicalFilePath();
+        const QFileInfo packagedDirectory(dir),helper(dir+"/syspulse-diagnostic");
+        const auto permissions=helper.permissions();
+        if(dir.isEmpty()||(packagedDirectory.permissions()&(QFileDevice::WriteGroup|QFileDevice::WriteOther))||
+           (packagedDirectory.ownerId()!=0&&packagedDirectory.ownerId()!=::geteuid())||helper.isSymLink()||!helper.isFile()||!helper.isExecutable()||
+           helper.canonicalPath()!=dir||(helper.ownerId()!=0&&helper.ownerId()!=::geteuid())||
+           (permissions&(QFileDevice::WriteGroup|QFileDevice::WriteOther)))
+            throw std::runtime_error("The packaged native diagnostic helper is missing or unsafe. Install the complete SysPulse package.");
+        command=QStringList{helper.canonicalFilePath(),"--inspect",tool.id,"--json"};
+    } else if(tool.admin) {
+        const auto target=trustedSystemExecutable(command.first()),authorization=trustedSystemExecutable("pkexec");
+        if(target.isEmpty()||authorization.isEmpty())throw std::runtime_error("A trusted system executable is no longer available.");
+        command[0]=target;command.prepend(authorization);
+    }
+    return command;
+}
+bool resultMatches(const Action& tool,const Result& result) {
+    if(result.action!=tool.title)return false;
+    if(result.command==tool.command)return true;
+    try{return result.command==executionCommand(tool);}catch(const std::exception&){return false;}
+}
 QString unavailable(const Action& tool) {
+    if(tool.native){try{executionCommand(tool);return {};}catch(const std::exception& e){return QString::fromUtf8(e.what());}}
     if (tool.x11 && qEnvironmentVariable("XDG_SESSION_TYPE")=="wayland")
         return "Requires X11; XWayland cannot control native Wayland devices.";
     if ((tool.admin?trustedSystemExecutable(tool.command.first()):QStandardPaths::findExecutable(tool.command.first())).isEmpty())
@@ -102,14 +134,7 @@ Result execute(const QString& id, bool confirmed, int timeoutMs, Output output, 
     if ((tool.changes || tool.admin) && !confirmed) throw std::runtime_error("Review and confirm this system action first.");
     const auto problem=unavailable(tool);
     if (!problem.isEmpty()) throw std::runtime_error(problem.toStdString());
-    auto command=tool.command;
-    if (tool.admin) {
-        const auto executable=trustedSystemExecutable(command.first());
-        const auto authorization=trustedSystemExecutable("pkexec");
-        if(executable.isEmpty()||authorization.isEmpty())throw std::runtime_error("A trusted system executable is no longer available.");
-        command[0]=executable;
-        command.prepend(authorization);
-    }
+    const auto command=executionCommand(tool);
     // Cancellation is deliberately unavailable to settings-changing/admin tasks.
     auto result=runCommand(command,timeoutMs,std::move(output),(!tool.changes && !tool.admin)?cancel:nullptr);
     result.action=tool.title;

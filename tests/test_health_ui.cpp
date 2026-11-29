@@ -33,7 +33,7 @@ int main(int argc,char** argv) {
     auto settle=[&](auto condition,int limit=5000) {QElapsedTimer timer;timer.start();while(!condition() && timer.elapsed()<limit) {app.processEvents();std::this_thread::sleep_for(std::chrono::milliseconds(10));}return condition();};
     tux::HealthDialog review(nullptr,1000); review.show(); app.processEvents();
     auto* tasks=review.findChild<QTableWidget*>("healthTasks"); auto* start=review.findChild<QPushButton*>("healthRun");
-    if(tasks->rowCount()!=6 || !start->isEnabled() || review.findChild<QPushButton*>("healthStop")->isEnabled() || !review.results().isEmpty()) return 3;
+    if(tasks->rowCount()!=tux::healthActions().size() || !start->isEnabled() || review.findChild<QPushButton*>("healthStop")->isEnabled() || !review.results().isEmpty()) return 3;
     if(!review.findChild<QPlainTextEdit*>("healthCommands")->toPlainText().contains("'df' '-hT'") || review.findChild<QPlainTextEdit*>("healthCommands")->toPlainText().contains("journalctl")) return 4;
     for(int row=0;row<6;++row) tasks->item(row,0)->setCheckState(Qt::Unchecked);
     if(start->isEnabled() || !review.findChild<QLabel*>("healthStatus")->text().contains("at least one")) return 5;
