@@ -411,95 +411,58 @@ private:
     {
         QFile file(path);
         if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) return {};
-        return QString::fromLocal8Bit(file.readAll());
+        return QString::fromLocal8Bit(file.read(1024*1024));
     }
 
     void refreshPerformance()
     {
         resourceDetail_->sample();
-        double cpuPercent = 0.0;
-        const auto cpu=tux::cpuTicks(read(QStringLiteral("/proc/stat"))).value("cpu");
-        const quint64 totalTicks=cpu.total,idleTicks=cpu.idle;
-
-        quint64 totalKiB = 0;
-        quint64 availableKiB = 0;
-        const QStringList memLines = read(QStringLiteral("/proc/meminfo")).split(QLatin1Char('\n'));
-        for (const QString &line : memLines) {
-            if (line.startsWith(QStringLiteral("MemTotal:"))) totalKiB = line.simplified().split(QLatin1Char(' ')).value(1).toULongLong();
-            if (line.startsWith(QStringLiteral("MemAvailable:"))) availableKiB = line.simplified().split(QLatin1Char(' ')).value(1).toULongLong();
+        const auto cpus=tux::cpuTicks(read("/proc/stat"));
+        const auto memory=syspulse::metrics::parseMemory(read("/proc/meminfo"));
+        int rejectedDisks=0,rejectedNetworks=0;
+        const auto rawDisks=tux::diskCounters(read("/proc/diskstats"),&rejectedDisks);
+        QMap<QString,tux::IoCounters> disks;
+        for(auto it=rawDisks.cbegin();it!=rawDisks.cend();++it) {
+            if(it.key().startsWith("loop")||it.key().startsWith("ram"))continue;
+            const QDir slaves("/sys/block/"+it.key()+"/slaves");
+            if(!slaves.exists()||!slaves.entryList(QDir::AllEntries|QDir::NoDotAndDotDot).isEmpty())continue;
+            auto value=it.value();const auto raw=read("/sys/class/block/"+it.key()+"/diskseq").trimmed();
+            if(!raw.isEmpty()) {const auto generation=syspulse::metrics::unsignedNumber(raw);value.generation=generation&&*generation?QString::number(*generation):QString("invalid");}
+            disks.insert(it.key(),value);
         }
-        const quint64 usedKiB = totalKiB - qMin(totalKiB, availableKiB);
-        const double memoryPercent = totalKiB > 0
-            ? 100.0 * static_cast<double>(usedKiB) / static_cast<double>(totalKiB) : 0.0;
-
-        QSet<QString> blockDevices;
-        const QDir blockDirectory(QStringLiteral("/sys/block"));
-        for (const QString &name : blockDirectory.entryList(QDir::Dirs | QDir::NoDotAndDotDot)) blockDevices.insert(name);
-        quint64 diskSectorsRead = 0;
-        quint64 diskSectorsWritten = 0;
-        const QStringList diskLines = read(QStringLiteral("/proc/diskstats")).split(QLatin1Char('\n'));
-        for (const QString &line : diskLines) {
-            const QStringList fields = line.simplified().split(QLatin1Char(' '));
-            if (fields.size() < 10 || !blockDevices.contains(fields.at(2))) continue;
-            diskSectorsRead += fields.at(5).toULongLong();
-            diskSectorsWritten += fields.at(9).toULongLong();
-        }
-
-        quint64 networkReceived = 0;
-        quint64 networkSent = 0;
-        const QStringList networkLines = read(QStringLiteral("/proc/net/dev")).split(QLatin1Char('\n'));
-        for (qsizetype i = 2; i < networkLines.size(); ++i) {
-            const qsizetype colon = networkLines.at(i).indexOf(QLatin1Char(':'));
-            if (colon < 0) continue;
-            const QStringList fields = networkLines.at(i).mid(colon + 1).simplified().split(QLatin1Char(' '));
-            if (fields.size() < 9) continue;
-            networkReceived += fields.at(0).toULongLong();
-            networkSent += fields.at(8).toULongLong();
-        }
-
-        double diskMiBPerSecond = 0.0;
-        double networkMbitPerSecond = 0.0;
-        double elapsedSeconds = 0.0;
-        if (performanceClock_.isValid()) {
-            elapsedSeconds = static_cast<double>(performanceClock_.nsecsElapsed()) / 1.0e9;
-            if (elapsedSeconds > 0.0) {
-                if (previousTotalTicks_ > 0 && totalTicks > previousTotalTicks_) {
-                    const quint64 deltaTotal = totalTicks - previousTotalTicks_;
-                    const quint64 deltaIdle = idleTicks >= previousIdleTicks_ ? idleTicks - previousIdleTicks_ : 0;
-                    cpuPercent = 100.0 * static_cast<double>(deltaTotal - qMin(deltaTotal, deltaIdle))
-                                 / static_cast<double>(deltaTotal);
-                }
-                const quint64 diskSectors = (diskSectorsRead - qMin(diskSectorsRead, previousDiskSectorsRead_))
-                    + (diskSectorsWritten - qMin(diskSectorsWritten, previousDiskSectorsWritten_));
-                diskMiBPerSecond = static_cast<double>(diskSectors) * 512.0 / 1048576.0 / elapsedSeconds;
-                const quint64 received = networkReceived - qMin(networkReceived, previousNetworkReceived_);
-                const quint64 sent = networkSent - qMin(networkSent, previousNetworkSent_);
-                networkMbitPerSecond = static_cast<double>(received + sent) * 8.0 / 1.0e6 / elapsedSeconds;
+        auto networks=tux::networkCounters(read("/proc/net/dev"),&rejectedNetworks);networks.remove("lo");
+        for(auto it=networks.begin();it!=networks.end();++it)
+            it->ifindex=syspulse::metrics::unsignedNumber(read("/sys/class/net/"+it.key()+"/ifindex").trimmed()).value_or(0);
+        const double seconds=performanceClock_.isValid()?performanceClock_.nsecsElapsed()/1e9:0;
+        const auto cpu=cpus.contains("cpu")&&performanceCpuKnown_?tux::cpuUsage(previousCpuTicks_,cpus["cpu"]):std::optional<double>{};
+        const auto cpuPercent=seconds>0?cpu:std::optional<double>{};
+        const auto memoryPercent=memory?std::optional<double>(100.0*memory->usedKiB()/memory->totalKiB):std::nullopt;
+        auto aggregate=[seconds](const QMap<QString,tux::IoCounters>& before,const QMap<QString,tux::IoCounters>& after,bool disk,bool rejected)->std::optional<double> {
+            if(!(seconds>0)||rejected||after.isEmpty()||before.keys()!=after.keys())return {};
+            double total=0;
+            for(auto it=after.cbegin();it!=after.cend();++it) {
+                const auto old=before.value(it.key());
+                if(!(disk?tux::sameDisk(old,it.value()):tux::sameNetwork(old,it.value())))return {};
+                const auto a=tux::counterRate(old.read,it->read,seconds),b=tux::counterRate(old.write,it->write,seconds);
+                if(!a||!b)return {};
+                total+=*a+*b;
             }
-        }
-        previousTotalTicks_ = totalTicks;
-        previousIdleTicks_ = idleTicks;
-        previousDiskSectorsRead_ = diskSectorsRead;
-        previousDiskSectorsWritten_ = diskSectorsWritten;
-        previousNetworkReceived_ = networkReceived;
-        previousNetworkSent_ = networkSent;
-        performanceClock_.restart();
-
-        cpuChart_->addSample(cpuPercent);
-        memoryChart_->addSample(memoryPercent);
-        diskChart_->addSample(diskMiBPerSecond);
-        networkChart_->addSample(networkMbitPerSecond);
-        const QString load = read(QStringLiteral("/proc/loadavg")).trimmed().section(QLatin1Char(' '), 0, 2);
-        const QString memoryText = totalKiB > 0
-            ? tr("%1 GiB of %2 GiB memory used (%3%)")
-                .arg(static_cast<double>(usedKiB) / 1048576.0, 0, 'f', 2)
-                .arg(static_cast<double>(totalKiB) / 1048576.0, 0, 'f', 2)
-                .arg(memoryPercent, 0, 'f', 1)
-            : tr("Memory data unavailable");
-        performanceSummary_->setText(tr("CPU %1%  ·  %2  ·  Disk %3 MiB/s  ·  Network %4 Mbit/s  ·  Load %5")
-            .arg(cpuPercent, 0, 'f', 1).arg(memoryText)
-            .arg(diskMiBPerSecond, 0, 'f', 2).arg(networkMbitPerSecond, 0, 'f', 2)
-            .arg(load.isEmpty() ? tr("unavailable") : load));
+            return total*(disk?1.0/2048.0:8.0/1e6);
+        };
+        const auto diskRate=aggregate(previousPerformanceDisks_,disks,true,rejectedDisks);
+        const auto networkRate=aggregate(previousPerformanceNetworks_,networks,false,rejectedNetworks);
+        auto sample=[](ResourceHistoryChart* chart,std::optional<double> value){if(value)chart->addSample(*value);else chart->clear();};
+        sample(cpuChart_,cpuPercent);sample(memoryChart_,memoryPercent);sample(diskChart_,diskRate);sample(networkChart_,networkRate);
+        previousCpuTicks_=cpus.value("cpu");performanceCpuKnown_=cpus.contains("cpu");
+        previousPerformanceDisks_=disks;previousPerformanceNetworks_=networks;performanceClock_.restart();
+        const auto text=[](std::optional<double> value,int precision,const QString& units) {
+            return value?QString::number(*value,'f',precision)+units:QObject::tr("Unavailable / collecting baseline");
+        };
+        const auto memoryText=memory?tr("%1 GiB of %2 GiB memory used (%3%)")
+            .arg(memory->usedKiB()/1048576.0,0,'f',2).arg(memory->totalKiB/1048576.0,0,'f',2).arg(*memoryPercent,0,'f',1):tr("Memory data unavailable");
+        const auto load=read("/proc/loadavg").trimmed().section(' ',0,2);
+        performanceSummary_->setText(tr("CPU %1  ·  %2  ·  Disk %3  ·  Network %4  ·  Load %5")
+            .arg(text(cpuPercent,1,"%"),memoryText,text(diskRate,2," MiB/s"),text(networkRate,2," Mbit/s"),load.isEmpty()?tr("unavailable"):load));
     }
 
     static QString networkReport()
@@ -1162,12 +1125,9 @@ private:
     ResourceHistoryChart *diskChart_ = nullptr;
     ResourceHistoryChart *networkChart_ = nullptr;
     QElapsedTimer performanceClock_;
-    quint64 previousTotalTicks_ = 0;
-    quint64 previousIdleTicks_ = 0;
-    quint64 previousDiskSectorsRead_ = 0;
-    quint64 previousDiskSectorsWritten_ = 0;
-    quint64 previousNetworkReceived_ = 0;
-    quint64 previousNetworkSent_ = 0;
+    tux::CpuTicks previousCpuTicks_;
+    bool performanceCpuKnown_=false;
+    QMap<QString,tux::IoCounters> previousPerformanceDisks_,previousPerformanceNetworks_;
     QPlainTextEdit *history_ = nullptr;
     QPlainTextEdit *users_ = nullptr;
     QPlainTextEdit *details_ = nullptr;

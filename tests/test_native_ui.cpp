@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "syspulse/toolbox.hpp"
+#include "tux/health_dialog.hpp"
 #include <QApplication>
 #include <QElapsedTimer>
 #include <QJsonArray>
 #include <QJsonDocument>
+#include <QComboBox>
+#include <QLabel>
 #include <QMessageBox>
 #include <QPlainTextEdit>
 #include <QPushButton>
@@ -38,5 +41,23 @@ int main(int argc,char** argv){QApplication app(argc,argv);app.setApplicationNam
     select(page,"disk-io");answer(QMessageBox::Ok,reviewed);run->click();require(page.isCancellable(),"native sampling exposes cancellation while busy");
     QTimer::singleShot(75,[&]{page.requestStop();});wait(app,page);
     require(results.size()==2&&results.last().cancelled&&results.last().code==130,"production native GUI cancellation reaches the owned helper process");
+    tux::HealthDialog health(nullptr,6000);health.show();
+    auto* healthTasks=health.findChild<QTableWidget*>("healthTasks");
+    auto* healthPreset=health.findChild<QComboBox*>("healthPreset");
+    healthPreset->setCurrentIndex(healthPreset->findData("input"));
+    const auto reviewedCommand=health.findChild<QPlainTextEdit*>("healthCommands")->toPlainText();
+    require(health.results().isEmpty()&&reviewedCommand.contains("syspulse-diagnostic")&&reviewedCommand.contains("keyboard-boot"),"native health preset only previews fixed commands before explicit execution");
+    health.findChild<QPushButton*>("healthRun")->click();QElapsedTimer deadline;deadline.start();
+    while(!health.findChild<QPushButton*>("healthExport")->isEnabled()&&deadline.elapsed()<10000){app.processEvents();QThread::msleep(5);}
+    require(health.results().size()==2&&health.findChild<QLabel*>("healthStatus")->text().startsWith("Finished"),"native preset results complete in the actual health workspace");
+    for(int rowIndex=0;rowIndex<healthTasks->rowCount();++rowIndex){
+        const auto id=healthTasks->item(rowIndex,0)->data(Qt::UserRole).toString();
+        if(!QStringList{"input-kernel","keyboard-boot"}.contains(id))continue;
+        require(healthTasks->item(rowIndex,1)->text()!="Not run"&&healthTasks->item(rowIndex,1)->text()!="Running","resolved helper identity updates the selected health row instead of losing its result");
+        healthTasks->selectRow(rowIndex);app.processEvents();
+        const auto output=health.findChild<QPlainTextEdit*>("healthOutput")->toPlainText();
+        require(output.contains("native-c++")&&output.contains(id)&&!output.contains("No result recorded"),"each native health result remains inspectable after the batch completes");
+    }
+    if(argc==2)require(health.grab().save(QString::fromLocal8Bit(argv[1])+".health.png"),"capture actual native health result");
     std::cout<<checks<<" real native GUI review, execution, privacy, immutable-argument and cancellation checks passed\n";
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

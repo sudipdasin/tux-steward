@@ -148,7 +148,7 @@ void HealthDialog::poll() {
         lastResults_.append(result);
         for(int row=0;row<tasks_->rowCount();++row) {
             const auto id=tasks_->item(row,0)->data(Qt::UserRole).toString(); const auto& tool=action(id);
-            if(tool.title!=result.action || tool.command!=result.command) continue;
+            if(!resultMatches(tool,result)) continue;
             inspected_.insert(id,result); tasks_->item(row,1)->setText(result.cancelled?"Cancelled":result.code==0?"Completed":result.code==124?"Timed out":QString("Needs attention (%1)").arg(result.code));
         }
         progress_->setValue(lastResults_.size());
@@ -158,7 +158,8 @@ void HealthDialog::poll() {
     }
     if(!pending.isEmpty()) inspect();
     if(done) {
-        if(worker_.joinable()) worker_.join(); running_=false; newPlan_->setEnabled(true); stop_->setEnabled(false); export_->setEnabled(!results_.isEmpty());
+        if(worker_.joinable()) worker_.join();
+        running_=false; newPlan_->setEnabled(true); stop_->setEnabled(false); export_->setEnabled(!results_.isEmpty());
         for(int row=0;row<tasks_->rowCount();++row) {const auto id=tasks_->item(row,0)->data(Qt::UserRole).toString();
             if(lastPlan_.contains(id) && !inspected_.contains(id)) tasks_->item(row,1)->setText("Not run");}
         try {incomplete_->setEnabled(!incompleteHealthActions(lastPlan_,lastResults_).isEmpty());}

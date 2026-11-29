@@ -475,8 +475,19 @@ struct PerformancePage::Impl {
         sampleClock.restart();
         const auto cpu = metrics::parseCpu(readBounded(QStringLiteral("/proc/stat")));
         const auto memory = metrics::parseMemory(readBounded(QStringLiteral("/proc/meminfo")));
-        const auto disk = metrics::parseDisks(readBounded(QStringLiteral("/proc/diskstats")));
-        const auto network = metrics::parseNetwork(readBounded(QStringLiteral("/proc/net/dev")));
+        int rejectedDisks = 0;
+        auto disk = metrics::parseDisks(readBounded(QStringLiteral("/proc/diskstats")), &rejectedDisks);
+        for (auto it = disk.begin(); it != disk.end(); ++it) {
+            const auto raw = readBounded(QStringLiteral("/sys/class/block/") + it.key() + QStringLiteral("/diskseq")).trimmed();
+            if (!raw.isEmpty()) {
+                const auto generation = metrics::unsignedNumber(raw);
+                it->generation = generation && *generation ? QString::number(*generation) : QStringLiteral("invalid");
+            }
+        }
+        int rejectedNetworks = 0;
+        auto network = metrics::parseNetwork(readBounded(QStringLiteral("/proc/net/dev")), &rejectedNetworks);
+        for (auto it = network.begin(); it != network.end(); ++it)
+            it->ifindex = metrics::unsignedNumber(readBounded(QStringLiteral("/sys/class/net/") + it.key() + QStringLiteral("/ifindex")).trimmed()).value_or(0);
         const bool baseline = seconds > 0;
         const auto names = cpuNames(cpu);
         rebuildCores(names);
@@ -532,14 +543,17 @@ struct PerformancePage::Impl {
             const QDir slaves(QStringLiteral("/sys/block/") + name + QStringLiteral("/slaves"));
             if (slaves.exists() && slaves.entryList(QDir::AllEntries | QDir::NoDotAndDotDot).isEmpty()) baseDisks.append(name);
         }
-        if (updateChoices(disks, diskNames)) { diskBaseline = false; diskDetail->clear(); diskBusy->clear(); }
-        if (updateChoices(networks, network.keys())) { networkBaseline = false; networkDetail->clear(); }
+        const bool diskTopologyChanged = updateChoices(disks, diskNames);
+        if (diskTopologyChanged) { diskBaseline = false; diskDetail->clear(); diskBusy->clear(); }
+        const bool networkTopologyChanged = updateChoices(networks, network.keys());
+        if (networkTopologyChanged) { networkBaseline = false; networkDetail->clear(); }
 
         double totalRead = 0, totalWrite = 0;
-        bool disksReady = baseline && !baseDisks.isEmpty();
+        bool disksReady = baseline && !diskTopologyChanged && !rejectedDisks && baseDisks == previousBaseDisks && !baseDisks.isEmpty();
         for (const auto& name : baseDisks) {
             if (!previousDisks.contains(name)) { disksReady = false; continue; }
             const auto before = previousDisks.value(name), after = disk.value(name);
+            if (!metrics::sameDisk(before, after) || after.generation == QStringLiteral("invalid")) { disksReady = false; continue; }
             const auto read = metrics::rate(before.readSectors, after.readSectors, seconds);
             const auto write = metrics::rate(before.writeSectors, after.writeSectors, seconds);
             if (!read || !write) { disksReady = false; continue; }
@@ -558,7 +572,9 @@ struct PerformancePage::Impl {
         if (!selectedDisk.isEmpty() && disk.contains(selectedDisk)) {
             const auto after = disk.value(selectedDisk);
             const auto before = previousDisks.value(selectedDisk);
-            const bool ready = baseline && diskBaseline && previousDisks.contains(selectedDisk);
+            const bool same = previousDisks.contains(selectedDisk) && metrics::sameDisk(before, after) && after.generation != QStringLiteral("invalid");
+            if (!same) { diskDetail->clear(); diskBusy->clear(); }
+            const bool ready = baseline && diskBaseline && same;
             const auto read = ready ? metrics::rate(before.readSectors, after.readSectors, seconds) : std::optional<double>{};
             const auto write = ready ? metrics::rate(before.writeSectors, after.writeSectors, seconds) : std::optional<double>{};
             const auto busy = ready ? metrics::rate(before.busyMs, after.busyMs, seconds) : std::optional<double>{};
@@ -575,10 +591,10 @@ struct PerformancePage::Impl {
                 read && write ? QStringLiteral("Read %1 MiB/s · Write %2 MiB/s%3")
                     .arg(decimal(readMiB), decimal(writeMiB),
                          readOps && writeOps ? QStringLiteral(" · %1 IOPS").arg(decimal(operations, 0)) : QString())
-                    : QStringLiteral("Collecting baseline / counters reset")));
+                    : QStringLiteral("Collecting baseline / counters reset or device replaced")));
             diskDetail->sample(timestamp, read ? std::optional<double>(readMiB) : std::nullopt,
-                               write ? std::optional<double>(writeMiB) : std::nullopt, QStringLiteral("Baseline / reset"));
-            diskBusy->sample(timestamp, busy ? std::optional<double>(busyPercent) : std::nullopt, {}, QStringLiteral("Baseline / reset"));
+                               write ? std::optional<double>(writeMiB) : std::nullopt, QStringLiteral("Baseline / reset / device change"));
+            diskBusy->sample(timestamp, busy ? std::optional<double>(busyPercent) : std::nullopt, {}, QStringLiteral("Baseline / reset / device change"));
             diskBaseline = true;
         } else {
             diskInfo->setText(QStringLiteral("No block-device counters available"));
@@ -586,13 +602,14 @@ struct PerformancePage::Impl {
         }
 
         double totalReceive = 0, totalTransmit = 0;
-        bool networkReady = baseline;
+        bool networkReady = baseline && !networkTopologyChanged && !rejectedNetworks;
         int countedInterfaces = 0;
         for (auto it = network.cbegin(); it != network.cend(); ++it) {
             if (it.key() == QStringLiteral("lo")) continue;
             ++countedInterfaces;
             if (!previousNetwork.contains(it.key())) { networkReady = false; continue; }
             const auto before = previousNetwork.value(it.key());
+            if (!metrics::sameNetwork(before, it.value())) { networkReady = false; continue; }
             const auto receive = metrics::rate(before.received, it.value().received, seconds);
             const auto transmit = metrics::rate(before.transmitted, it.value().transmitted, seconds);
             if (!receive || !transmit) { networkReady = false; continue; }
@@ -611,7 +628,9 @@ struct PerformancePage::Impl {
         if (!selectedNetwork.isEmpty() && network.contains(selectedNetwork)) {
             const auto after = network.value(selectedNetwork);
             const auto before = previousNetwork.value(selectedNetwork);
-            const bool ready = baseline && networkBaseline && previousNetwork.contains(selectedNetwork);
+            const bool same = previousNetwork.contains(selectedNetwork) && metrics::sameNetwork(before, after);
+            if (!same) networkDetail->clear();
+            const bool ready = baseline && networkBaseline && same;
             const auto receive = ready ? metrics::rate(before.received, after.received, seconds) : std::optional<double>{};
             const auto transmit = ready ? metrics::rate(before.transmitted, after.transmitted, seconds) : std::optional<double>{};
             const auto receiveKiB = metrics::bytesPerSecondToKiB(receive.value_or(0.0));
@@ -621,17 +640,17 @@ struct PerformancePage::Impl {
                 .arg(selectedNetwork, state.isEmpty() ? QStringLiteral("State unavailable") : state,
                      receive && transmit ? QStringLiteral("Receive %1 KiB/s · Transmit %2 KiB/s")
                          .arg(decimal(receiveKiB), decimal(transmitKiB))
-                         : QStringLiteral("Collecting baseline / counters reset"),
+                         : QStringLiteral("Collecting baseline / counters reset or device replaced"),
                      decimal(after.received / 1048576.0), decimal(after.transmitted / 1048576.0)));
             networkDetail->sample(timestamp, receive ? std::optional<double>(receiveKiB) : std::nullopt,
-                                  transmit ? std::optional<double>(transmitKiB) : std::nullopt, QStringLiteral("Baseline / reset"));
+                                  transmit ? std::optional<double>(transmitKiB) : std::nullopt, QStringLiteral("Baseline / reset / device change"));
             networkBaseline = true;
         } else {
             networkInfo->setText(QStringLiteral("Network interface counters unavailable"));
             networkDetail->sample(timestamp, {}); networkBaseline = false;
         }
 
-        previousCpu = cpu; previousDisks = disk; previousNetwork = network;
+        previousCpu = cpu; previousDisks = disk; previousNetwork = network; previousBaseDisks = baseDisks;
         lastSample = QDateTime::currentDateTime().toString(QStringLiteral("HH:mm:ss"));
         sampling->setText(QStringLiteral("Live · Updated %1 · %2-second interval").arg(lastSample).arg(speed->currentData().toInt() / 1000));
         if (owner->onMetricsChanged) owner->onMetricsChanged();
@@ -649,7 +668,7 @@ struct PerformancePage::Impl {
     QGridLayout* coreGrid;
     QHBoxLayout* summaryCoreLayout;
     QMap<QString, HistoryChart*> cores, summaryCores;
-    QStringList knownCores;
+    QStringList knownCores, previousBaseDisks;
     QMap<QString, metrics::CpuTicks> previousCpu;
     QMap<QString, metrics::DiskCounters> previousDisks;
     QMap<QString, metrics::NetworkCounters> previousNetwork;

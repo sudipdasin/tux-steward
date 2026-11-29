@@ -5,6 +5,7 @@
 #include <QPainterPath>
 #include <QVector>
 #include <utility>
+#include <cmath>
 class ResourceHistoryChart final : public QWidget {
 public:
     ResourceHistoryChart(QString title, QString unit, double fixedMaximum, QWidget *parent = nullptr)
@@ -18,6 +19,7 @@ public:
     void clear() {samples_.clear(); update();}
     void addSample(double value)
     {
+        if(!std::isfinite(value)) { clear(); return; }
         samples_.append(qMax(0.0, value));
         if (samples_.size() > 90) samples_.remove(0, samples_.size() - 90);
         update();

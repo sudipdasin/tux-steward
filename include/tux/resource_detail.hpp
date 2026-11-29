@@ -30,7 +30,12 @@ public:
     void resetBaseline() {clock_.invalidate();diskBaseline_=netBaseline_=false;}
     void sample() {
         const auto cpus=tux::cpuTicks(read("/proc/stat"));const auto mem=tux::memoryCounters(read("/proc/meminfo"));
-        const auto disks=tux::diskCounters(read("/proc/diskstats"));const auto nets=tux::networkCounters(read("/proc/net/dev"));
+        auto disks=tux::diskCounters(read("/proc/diskstats"));auto nets=tux::networkCounters(read("/proc/net/dev"));
+        for(auto it=disks.begin();it!=disks.end();++it) {
+            const auto raw=read("/sys/class/block/"+it.key()+"/diskseq").trimmed();
+            if(!raw.isEmpty()) {const auto generation=syspulse::metrics::unsignedNumber(raw);it->generation=generation&&*generation?QString::number(*generation):QString("invalid");}
+        }
+        for(auto it=nets.begin();it!=nets.end();++it)it->ifindex=syspulse::metrics::unsignedNumber(read("/sys/class/net/"+it.key()+"/ifindex").trimmed()).value_or(0);
         QStringList diskNames;for(const auto& name:QDir("/sys/block").entryList(QDir::Dirs|QDir::NoDotAndDotDot)) if(!name.startsWith("loop")&&!name.startsWith("ram")&&disks.contains(name))diskNames.append(name);
         updateChoices(disks_,diskNames);updateChoices(networks_,nets.keys());
         const bool baseline=clock_.isValid();const double seconds=baseline?clock_.nsecsElapsed()/1e9:0;
@@ -45,25 +50,31 @@ public:
         if(usage)cpuTotal_->addSample(*usage);
         cpuInfo_->setText(cpus.isEmpty()?"CPU counters unavailable":QString("%1 logical CPUs · Total %2 · Per-core history below (up to 256) · %3").arg(qMax(0,cpus.size()-1)).arg(usage?QString::number(*usage,'f',1)+"%":"collecting baseline").arg(read("/proc/loadavg").section(' ',0,2).trimmed()));
         const auto total=mem.value("MemTotal"),available=mem.value("MemAvailable"),swapTotal=mem.value("SwapTotal"),swapFree=mem.value("SwapFree");
-        if(total&&mem.contains("MemAvailable")) {auto used=total-qMin(total,available);memory_->addSample(100.0*used/total);if(swapTotal)swap_->addSample(100.0*(swapTotal-qMin(swapTotal,swapFree))/swapTotal);
+        if(total&&mem.contains("MemAvailable")&&available<=total) {auto used=total-qMin(total,available);memory_->addSample(100.0*used/total);if(swapTotal&&mem.contains("SwapFree")&&swapFree<=swapTotal)swap_->addSample(100.0*(swapTotal-swapFree)/swapTotal);else swap_->clear();
             memoryInfo_->setText(QString("RAM %1 / %2 GiB used · Available %3 GiB\nCache %4 GiB · Buffers %5 MiB · Swap %6 / %7 GiB").arg(used/1048576.0,0,'f',2).arg(total/1048576.0,0,'f',2).arg(available/1048576.0,0,'f',2).arg(mem.value("Cached")/1048576.0,0,'f',2).arg(mem.value("Buffers")/1024.0,0,'f',1).arg((swapTotal-qMin(swapTotal,swapFree))/1048576.0,0,'f',2).arg(swapTotal/1048576.0,0,'f',2));
-        }else memoryInfo_->setText("Memory counters unavailable");
+        }else {memory_->clear();swap_->clear();memoryInfo_->setText("Memory counters unavailable or invalid");}
         const auto disk=disks_->currentText(),net=networks_->currentText();
         if(!disk.isEmpty()&&disks.contains(disk)) {
-            const auto n=disks[disk];const bool ready=baseline&&diskBaseline_&&previousDisks_.contains(disk);
+            const auto n=disks[disk];const bool sameIdentity=previousDisks_.contains(disk)&&tux::sameDisk(previousDisks_[disk],n);
+            if(!sameIdentity){diskRead_->clear();diskWrite_->clear();diskBusy_->clear();}
+            const bool ready=baseline&&diskBaseline_&&sameIdentity;
             auto r=ready?tux::counterRate(previousDisks_[disk].read,n.read,seconds):std::optional<double>{};auto w=ready?tux::counterRate(previousDisks_[disk].write,n.write,seconds):std::optional<double>{};auto busy=ready?tux::counterRate(previousDisks_[disk].busyMs,n.busyMs,seconds):std::optional<double>{};
             const auto rotational=read("/sys/block/"+disk+"/queue/rotational").trimmed();
             QString identity=QString("%1 · %2 · %3 GiB · %4").arg(disk,rotational=="1"?"HDD / rotational":rotational=="0"?"Non-rotational (SSD/virtual)":"type unavailable").arg(read("/sys/block/"+disk+"/size").trimmed().toULongLong()*512.0/1073741824.0,0,'f',1).arg(read("/sys/block/"+disk+"/device/model").trimmed());
             if(r&&w&&busy) {diskRead_->addSample(*r/2048.0);diskWrite_->addSample(*w/2048.0);diskBusy_->addSample(qMin(100.0,*busy/10.0));diskInfo_->setText(identity+QString("\nRead %1 MiB/s · Write %2 MiB/s · Active %3%").arg(*r/2048.0,0,'f',2).arg(*w/2048.0,0,'f',2).arg(qMin(100.0,*busy/10.0),0,'f',1));}
-            else diskInfo_->setText(identity+"\nCollecting baseline / counters reset");diskBaseline_=true;
-        }else {diskInfo_->setText("No disk counters available");diskBaseline_=false;}
+            else {diskRead_->clear();diskWrite_->clear();diskBusy_->clear();diskInfo_->setText(identity+"\nCollecting baseline / counters reset or device replaced");}
+            diskBaseline_=true;
+        }else {diskRead_->clear();diskWrite_->clear();diskBusy_->clear();diskInfo_->setText("No disk counters available");diskBaseline_=false;}
         if(!net.isEmpty()&&nets.contains(net)) {
-            const auto n=nets[net];const bool ready=baseline&&netBaseline_&&previousNets_.contains(net);
+            const auto n=nets[net];const bool sameIdentity=previousNets_.contains(net)&&tux::sameNetwork(previousNets_[net],n);
+            if(!sameIdentity){receive_->clear();send_->clear();}
+            const bool ready=baseline&&netBaseline_&&sameIdentity;
             auto r=ready?tux::counterRate(previousNets_[net].read,n.read,seconds):std::optional<double>{};auto w=ready?tux::counterRate(previousNets_[net].write,n.write,seconds):std::optional<double>{};
             QString identity=net+" · "+read("/sys/class/net/"+net+"/operstate").trimmed();
             if(r&&w) {receive_->addSample(*r*8/1e6);send_->addSample(*w*8/1e6);netInfo_->setText(identity+QString("\nReceive %1 Mbit/s · Send %2 Mbit/s\nReceived %3 MiB · Sent %4 MiB since interface reset").arg(*r*8/1e6,0,'f',3).arg(*w*8/1e6,0,'f',3).arg(n.read/1048576.0,0,'f',1).arg(n.write/1048576.0,0,'f',1));}
-            else netInfo_->setText(identity+"\nCollecting baseline / counters reset");netBaseline_=true;
-        }else {netInfo_->setText("No network counters available");netBaseline_=false;}
+            else {receive_->clear();send_->clear();netInfo_->setText(identity+"\nCollecting baseline / counters reset or device replaced");}
+            netBaseline_=true;
+        }else {receive_->clear();send_->clear();netInfo_->setText("No network counters available");netBaseline_=false;}
         previousCpu_=cpus;previousDisks_=disks;previousNets_=nets;clock_.restart();
     }
 private:
