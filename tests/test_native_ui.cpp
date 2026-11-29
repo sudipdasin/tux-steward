@@ -31,7 +31,9 @@ int main(int argc,char** argv){QApplication app(argc,argv);app.setApplicationNam
     answer(QMessageBox::Ok,reviewed);run->click();wait(app,page);
     require(results.size()==1&&results[0].code==0&&results[0].command==exact,"confirmed native GUI flow runs the fixed kernel reader, independent of preview text");
     require(QJsonDocument::fromJson(results[0].output).object()["data"].toObject().contains("parameters"),"real helper kernel observation reaches the GUI result");
-    const auto summary=QJsonDocument(page.summaryReport()).toJson();require(!summary.contains("parameters")&&!summary.contains("command")&&!summary.contains("output"),"GUI summary excludes native details");
+    const auto summary=page.summaryReport();const auto row=summary["results"].toArray()[0].toObject();
+    require(summary["mode"]=="summary"&&row["action"]==tux::action("keyboard-boot").title&&
+        !row.contains("parameters")&&!row.contains("data")&&!row.contains("command")&&!row.contains("output"),"GUI summary contains the approved task label and excludes native detail fields");
     if(argc==2)require(page.grab().save(QString::fromLocal8Bit(argv[1])),"capture actual native GUI result");
     select(page,"disk-io");answer(QMessageBox::Ok,reviewed);run->click();require(page.isCancellable(),"native sampling exposes cancellation while busy");
     QTimer::singleShot(75,[&]{page.requestStop();});wait(app,page);

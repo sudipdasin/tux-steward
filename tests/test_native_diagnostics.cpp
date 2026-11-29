@@ -55,7 +55,8 @@ int main(int argc,char** argv){
         write(r.sys+"/class/block/vda/queue/scheduler","[none] mq-deadline\n");
         write(r.proc+"/diskstats","252 0 vda 1 0 9007199254740993 0 2 0 100 0 0 0 0\n");
         const auto usb=r.sys+"/bus/usb/devices/usb1/";
-        for(const auto& key:QStringList{"busnum","devnum","bDeviceClass","speed","maxchild","bcdUSB"})write(usb+key,key=="bDeviceClass"?"09\n":key=="bcdUSB"?"0200\n":"1\n");write(usb+"serial","PRIVATE-USB-SERIAL");
+        for(const auto& key:QStringList{"busnum","devnum","bDeviceClass","speed","maxchild","bcdUSB"})write(usb+key,key=="bDeviceClass"?"09\n":key=="bcdUSB"?"0200\n":"1\n");
+        write(usb+"serial","PRIVATE-USB-SERIAL");
         for(const auto& key:QStringList{"bInterfaceNumber","bInterfaceClass","bInterfaceSubClass","bInterfaceProtocol"})write(r.sys+"/bus/usb/devices/1-1:1.0/"+key,"03\n");
         QDir().mkpath(r.sys+"/bus/usb/drivers/usbhid");require(QFile::link(r.sys+"/bus/usb/drivers/usbhid",r.sys+"/bus/usb/devices/1-1:1.0/driver"),"USB driver-binding fixture");
         write(r.proc+"/123/stat",statLine());write(r.proc+"/123/io","read_bytes: 9007199254740993\nwrite_bytes: 64\n");QDir().mkpath(r.proc+"/123/fd");QDir().mkpath(r.proc+"/123/map_files");
@@ -71,6 +72,8 @@ int main(int argc,char** argv){
             const auto& tool=tux::action(id);require(tool.native&&!tool.admin&&!tool.changes&&!tool.x11,"native catalog entries are read-only without privilege");
         }
         auto observed=tux::native::inspect("cpu-details",r,10);require(observed.data["logical_processors"]==2&&!QJsonDocument(observed.json()).toJson().contains("PRIVATE-SERIAL"),"CPU reads allowlisted fields and excludes serials");
+        write(r.proc+"/cpuinfo","processor : 0\nflags : "+QByteArray(5000,'x')+"\n");
+        observed=tux::native::inspect("cpu-details",r,10);require(observed.code==2&&observed.data["flags"].toString().size()==4096,"shortened CPU fields explicitly mark partial output");
         observed=tux::native::inspect("usb-topology",r,10);require(!QJsonDocument(observed.json()).toJson().contains("PRIVATE-USB-SERIAL")&&observed.data["interfaces"].toArray()[0].toObject()["driver"]=="usbhid","USB includes interface classes and bound drivers without serial strings");
         observed=tux::native::inspect("brave-policy-files",r,10);require(observed.data["filenames"].toArray().size()==1&&!QJsonDocument(observed.json()).toJson().contains("PRIVATE-POLICY-CONTENTS"),"policy discovery reads filenames only and excludes links");
         observed=tux::native::inspect("swap-details",r,10);require(observed.data["devices"].toArray()[0].toObject()["size_bytes"]=="4194304","KiB conversion is exact");

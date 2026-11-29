@@ -8,7 +8,11 @@ grep -q 'syspulse.validation=1' /proc/cmdline
 [ ! -e /usr/bin/syspulse-auth-probe ]
 [ ! -e /etc/polkit-1/rules.d/49-syspulse-validation.rules ]
 export DEBIAN_FRONTEND=noninteractive
-apt-get -o Dir::State::Lists=/packages/apt-lists -o Dir::Cache::Archives=/tmp/package-cache --no-download --yes --no-install-recommends install polkitd >/out/polkit-package.log 2>&1
+if [ "$(dpkg-query -W -f='${Status}' polkitd 2>/dev/null || true)" != 'install ok installed' ]; then
+ mkdir -p /tmp/package-cache/partial
+ cp /packages/*.deb /tmp/package-cache/
+ apt-get -o Dir::State::Lists=/packages/apt-lists -o Dir::Cache::Archives=/tmp/package-cache --no-download --yes --no-install-recommends install polkitd >/out/polkit-package.log 2>&1
+fi
 install -o root -g root -m 755 /out/probes/syspulse-auth-live-probe /usr/bin/syspulse-auth-probe
 mkdir -p /etc/polkit-1/rules.d
 cleanup(){ rm -f /etc/polkit-1/rules.d/49-syspulse-validation.rules /usr/bin/syspulse-auth-probe; }

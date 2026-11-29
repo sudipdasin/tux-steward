@@ -104,7 +104,7 @@ QJsonObject cpu(const Roots& roots,Report& report) {
     for(const auto& line:text.split('\n')){const auto colon=line.indexOf(':');if(colon<0)continue;
         const auto k=line.left(colon).trimmed(),v=line.mid(colon+1).trimmed();
         if(k=="processor")processors.insert(v);
-        if(fields.contains(k)&&!summary.contains(k))summary.insert(k,clean(v));}
+        if(fields.contains(k)&&!summary.contains(k)){if(v.size()>4096)note(report,"A CPU display field exceeded its length limit and was shortened.");summary.insert(k,clean(v));}}
     if(processors.isEmpty())throw Error("CPU information has no processor records.");
     summary.insert("logical_processors",processors.size());
     struct utsname machine{};if(!::uname(&machine))summary.insert("architecture",QString::fromLocal8Bit(machine.machine));

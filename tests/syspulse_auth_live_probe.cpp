@@ -58,14 +58,14 @@ int main(int argc,char** argv){QCoreApplication app(argc,argv);const auto args=a
         const Subject subject{"unix-process",{{"pid",uint(process.processId())},{"uid",uint(::geteuid())},{"start-time",QVariant::fromValue(startTicks(process.processId()))}}};
         bool registered=false;
         if(args[1]=="cancel"){
-            const auto reply=authority.call("RegisterAuthenticationAgent",QVariant::fromValue(subject),QString("C"),QVariant::fromValue(QDBusObjectPath(path)));
+            const auto reply=authority.call("RegisterAuthenticationAgent",QVariant::fromValue(subject),QString("C"),path);
             if(reply.type()==QDBusMessage::ErrorMessage){process.kill();process.waitForFinished(3000);throw std::runtime_error(("Real agent registration failed: "+reply.errorName()+" "+reply.errorMessage()).toStdString());}registered=true;
         }
         bool timedOut=false;QTimer timeout;timeout.setSingleShot(true);
         QObject::connect(&timeout,&QTimer::timeout,&app,[&]{timedOut=true;process.kill();});
         QObject::connect(&process,qOverload<int,QProcess::ExitStatus>(&QProcess::finished),&app,[&]{app.quit();});
         process.write("G",1);process.closeWriteChannel();timeout.start(25000);app.exec();timeout.stop();
-        if(registered)authority.call("UnregisterAuthenticationAgent",QVariant::fromValue(subject),QVariant::fromValue(QDBusObjectPath(path)));
+        if(registered)authority.call("UnregisterAuthenticationAgent",QVariant::fromValue(subject),path);
         const auto output=process.readAllStandardOutput(),error=process.readAllStandardError();const int code=process.exitCode();
         const bool root=output.contains("probe-euid=0");
         const bool passed=!timedOut&&process.exitStatus()==QProcess::NormalExit&&(args[1]=="allow"?(code==0&&root&&!agent.invoked):args[1]=="deny"?(code==127&&!root&&!agent.invoked):(code==126&&!root&&agent.invoked&&agent.expected));
