@@ -1,6 +1,6 @@
 # SysPulse project blueprint
 
-Current continuation: **3.2.0-beta.1** is merged and verified, with 15 direct C++ diagnostics, three explicitly reviewed native presets, 34 passing suites and dual-VM install/XFCE evidence. [Execution receipt](NATIVE_DIAGNOSTICS_VALIDATION_20261130.md); [six-file draft receipt](releases/3.2.0-beta.1-draft.json). Final public publication is pending the automatic approval review gate; current published downloads remain rc.2.
+Current continuation: **3.2.0-beta.1** is merged and verified, with 15 direct C++ diagnostics, three explicitly reviewed native presets, 34 passing suites and dual-VM install/XFCE evidence. [Execution receipt](NATIVE_DIAGNOSTICS_VALIDATION_20261130.md); [six-file publication receipt](releases/3.2.0-beta.1.json). The public beta and exact source tag are independently verified after explicit owner approval.
 
 
 Owner directive updated: 26 November 2026. Maintained repository: `sudipdasin/tux-steward`. SysPulse is the XFCE-first C++17/Qt successor to Tux Steward. Developer credit remains Sudip Das; the application is GPL-3.0-or-later.
@@ -39,7 +39,7 @@ Opening the app, navigating or inspecting a result must not start maintenance. S
 
 On 29 November 2026, all 35 current Computer Maintenance inputs were inventoried (28 unique contents and seven duplicates). Development candidate `3.1.0-rc.2` adds 22 read-only diagnostics to the preserved 35-tool catalog, using the shared reviewed runner and privacy controls. See [source decisions](SOURCE_INTEGRATION_20261129.md) and [input hashes](SOURCE_INVENTORY_20261129.json). Automatic tuning, browser downgrade/update blocking, disk power changes, arbitrary installers and shortcut/GRUB mutations are outside this integration. Development does not establish validation or publication; those require the separate execution receipt.
 
-Current execution and publication are now verified: [31-suite and dual-VM validation](SOURCE_INTEGRATION_VALIDATION_20261129.md), [release candidate](https://github.com/sudipdasin/tux-steward/releases/tag/v3.1.0-rc.2), and [six-asset receipt](releases/3.1.0-rc.2.json). The immutable release source is `d64f64a36038946cce8cd1f11577232fb9cb7e77`; later receipt/download documentation changes no application, header, test or CMake files.
+Historical rc.2 execution and publication were verified: [31-suite and dual-VM validation](SOURCE_INTEGRATION_VALIDATION_20261129.md), [release candidate](https://github.com/sudipdasin/tux-steward/releases/tag/v3.1.0-rc.2), and [six-asset receipt](releases/3.1.0-rc.2.json). The immutable release source is `d64f64a36038946cce8cd1f11577232fb9cb7e77`; later receipt/download documentation changes no application, header, test or CMake files.
 
 ## Historical published checkpoint and remaining work
 

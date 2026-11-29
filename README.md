@@ -1,12 +1,12 @@
 # SysPulse
 
-> Current development checkpoint (30 November 2026): **3.2.0-beta.1** adds 15 direct C++ kernel diagnostics, a native inspection CLI and three reviewed presets. All 34 suites and both VM install matrices passed; real user timers and controlled PolicyKit allow/deny/cancel passed. The six-file release draft is uploaded and server sizes/SHA256 verified. Public publication is waiting on the automatic approval review gate. The latest published release remains rc.2. See [executed native validation](docs/NATIVE_DIAGNOSTICS_VALIDATION_20261130.md).
+> Current development checkpoint (30 November 2026): **3.2.0-beta.1** adds 15 direct C++ kernel diagnostics, a native inspection CLI and three reviewed presets. All 34 suites and both VM install matrices passed; real user timers and controlled PolicyKit allow/deny/cancel passed. The [public beta release](https://github.com/sudipdasin/tux-steward/releases/tag/v3.2.0-beta.1) is published; its tag and all six server sizes/SHA256 digests were independently verified in the VM. See [executed native validation](docs/NATIVE_DIAGNOSTICS_VALIDATION_20261130.md).
 
 **XFCE-first Linux system tools · native C++17 / Qt5 · free and open source**
 
 SysPulse brings performance monitoring, startup and service management, desktop tools, and reviewed maintenance workflows into one white-and-crimson interface. It is the next major generation of the Tux Steward codebase, with the existing tested foundation retained.
 
-Current development milestone: **3.1.0-rc.2**. This is experimental software. Read [the maintenance guide](docs/SYSPULSE_RC1.md) and [the source integration](docs/SOURCE_INTEGRATION_20261129.md) for supported workflows and remaining limits. Published alpha downloads below are older immutable builds.
+Current development milestone: **3.2.0-beta.1**. This is experimental software. Read [the maintenance guide](docs/SYSPULSE_RC1.md) and [the source integration](docs/SOURCE_INTEGRATION_20261129.md) for supported workflows and remaining limits. Published alpha downloads below are older immutable builds.
 
 The original Python application runtime is fully ported to C++17/Qt5. See [the current development-readiness audit](docs/CPP_PORT_READINESS_20261129.md) for retained functionality, verified evidence and remaining release-certification work.
 
@@ -29,12 +29,12 @@ The interface follows the selected **Precision** identity, **Observatory** monit
 
 ## Testing and installation
 
-The [3.1.0-rc.2 testing release](https://github.com/sudipdasin/tux-steward/releases/tag/v3.1.0-rc.2) contains a native amd64 DEB, executable ZIP/TGZ, corresponding application source, verification evidence and checksums. All six uploads and the exact tag target were independently verified. Read [the validation record](docs/SOURCE_INTEGRATION_VALIDATION_20261129.md), [download guidance](docs/SYSPULSE_DOWNLOADS.md) and [publication receipt](docs/releases/3.1.0-rc.2.json).
+The [3.2.0-beta.1 testing release](https://github.com/sudipdasin/tux-steward/releases/tag/v3.2.0-beta.1) contains a native amd64 DEB, executable ZIP/TGZ, corresponding application source, verification evidence and checksums. All six uploads and the exact tag target were independently verified. Read [the validation record](docs/NATIVE_DIAGNOSTICS_VALIDATION_20261130.md), [download guidance](docs/SYSPULSE_DOWNLOADS.md) and [publication receipt](docs/releases/3.2.0-beta.1.json).
 
-All 31 regression suites passed. The same final DEB passed alpha.3 upgrades, installed-byte comparison, configuration preservation, real XFCE desktop-entry launch, removal and reinstallation on Ubuntu 22.04 and 24.04 userspace in isolated VMs. The build uses Ubuntu 22.04 runtime libraries. These guests use a separate Debian kernel; actual Mint 22.3 hardware and stock Ubuntu kernels remain unverified.
+All 34 regression suites passed. The same final DEB passed rc.2 upgrades, installed-byte comparison, configuration preservation, real XFCE desktop-entry launch, removal and reinstallation on Ubuntu 22.04 and 24.04 userspace in isolated VMs. The build uses Ubuntu 22.04 runtime libraries. These guests use a separate Debian kernel; actual Mint 22.3 hardware and stock Ubuntu kernels remain unverified.
 
 ```sh
-sudo apt install ./syspulse-3.1.0-rc.2-x86_64-ubuntu-22.04.deb
+sudo apt install ./syspulse-3.2.0-beta.1-x86_64-ubuntu-22.04.deb
 ```
 
 Open SysPulse from the desktop menu as your normal user, or run `syspulse`. Native packages use system runtime libraries and include the fixed diagnostic helper plus the three compatibility applications. Removal retains personal settings, reports and recovery data. Disable an enabled diagnostic timer before uninstalling. The legacy setup wizard manages its original compatibility programs.

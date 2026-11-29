@@ -1,12 +1,14 @@
 # Release validation status
 
-## Verified 3.2.0-beta.1 candidate — publication pending
+## 3.2.0-beta.1 — published and independently verified
 
-The native development version has passed 34/34 suites, both Ubuntu 22.04/24.04 install and XFCE launch matrices, actual installed-helper checks, 17 real user-timer checks and controlled real PolicyKit allow/deny/cancel. Fifteen diagnostics now read kernel/sysfs interfaces directly in C++; all 57 tools and five ELF executables are preserved.
+[Public beta](https://github.com/sudipdasin/tux-steward/releases/tag/v3.2.0-beta.1), published 30 November 2026 at 03:07 IST (29 November 21:37 UTC). Source/tag: `43cef7c449949ac8ab36b4c7bc8854426668bf75`, tree `f19802ae271b9b6e6c62c7cab050668c75d31f42`.
 
-All six release artifacts are uploaded to the [owner-visible completed draft](https://github.com/sudipdasin/tux-steward/releases/edit/untagged-8fcfbc86301ceb130f23). Their server sizes and SHA256 digests match the prepared files: [draft receipt](releases/3.2.0-beta.1-draft.json). Automatic approval review rejected the final Publish action because the available transcript did not explicitly authorize public publication; the explicit publication question is pending. Do not present the candidate as publicly released or substitute a guessed public tag/download link. The current published rc.2 links below remain valid.
+All 34 application suites, both Ubuntu 22.04/24.04 install and XFCE launch matrices, actual installed-helper checks, 17 real user-timer checks and controlled real PolicyKit allow/deny/cancel passed. Fifteen diagnostics now read kernel/sysfs interfaces directly in C++; all 57 catalog tools and five ELF executables are preserved. [Actual validation](NATIVE_DIAGNOSTICS_VALIDATION_20261130.md) records the real scope and remaining hardware/Wayland/owner-authentication/signed-update limits.
 
-See [actual native validation](NATIVE_DIAGNOSTICS_VALIDATION_20261130.md) for results, corrected fixture failures and remaining physical Mint/hardware, owner desktop authorization, Wayland and signed-update limits.
+After explicit owner approval, the prepared six-file draft was published once. The existing verifier ran inside the real Ubuntu 24.04 VM and confirmed the public pre-release state, exact tag commit, all six filenames/sizes/server SHA256 digests, and five canonical-checksummed payloads. [Final publication receipt](releases/3.2.0-beta.1.json). The earlier [draft receipt](releases/3.2.0-beta.1-draft.json) is historical; its approval gate is resolved. Subsequent documentation changes no application, header, test, asset or CMake input and does not rewrite the immutable release.
+
+The rc.2 and alpha records below are historical checkpoints.
 
 
 Checked 2026-11-29.

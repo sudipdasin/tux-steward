@@ -31,4 +31,4 @@ The application sources, headers, assets and CMake are unchanged from the final 
 
 Physical Mint 22.3 / Intel i3 / 4-GiB hardware, real owner desktop-agent/password workflows, physical disks/USB devices and Wayland remain unverified. Settings-changing catalog workflows remain Experimental. Signed automatic update distribution/installation remains separate work; the existing release checker is manual. These limits do not prevent continued C++ development, but this build remains a beta.
 
-Publication verification is recorded separately in `docs/releases/3.2.0-beta.1.json`; it must establish the public tag target and all six asset names, sizes and server digests before publication is reported as complete.
+Publication is complete after explicit owner approval. The verifier ran inside the real Ubuntu 24.04 VM and confirmed the public pre-release state, exact source tag and all six asset names/sizes/server SHA256 digests against the prepared files and canonical checksums. See [the final publication receipt](releases/3.2.0-beta.1.json) and [public release](https://github.com/sudipdasin/tux-steward/releases/tag/v3.2.0-beta.1).
