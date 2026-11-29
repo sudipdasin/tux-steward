@@ -1,5 +1,7 @@
 # Source review
 
+The [29 November source integration](SOURCE_INTEGRATION_20261129.md) adds 22 read-only diagnostics to the preserved 35-tool catalog. Its [per-file inventory](SOURCE_INVENTORY_20261129.json) records all 35 current reference inputs, including seven duplicates. The initial review below remains historical context.
+
 The supplied project sources were reviewed as reference material; they are not executable plugins and are not copied into the repository because logs contain local system details.
 
 | Source family | Initial implementation | Deferred work / findings |

@@ -4,9 +4,9 @@
 
 SysPulse brings performance monitoring, startup and service management, desktop tools, and reviewed maintenance workflows into one white-and-crimson interface. It is the next major generation of the Tux Steward codebase, with the existing tested foundation retained.
 
-Current development milestone: **3.0.0-alpha.3**. This is experimental software. Read [the milestone guide](docs/SYSPULSE_ALPHA3.md) and [executed alpha.3 validation](docs/SYSPULSE_ALPHA3_VALIDATION.md) for supported workflows, tested environments and remaining limits.
+Current development milestone: **3.1.0-rc.2**. This is experimental software. Read [the maintenance guide](docs/SYSPULSE_RC1.md) and [the source integration](docs/SOURCE_INTEGRATION_20261129.md) for supported workflows and remaining limits. Published alpha downloads below are older immutable builds.
 
-Alpha.3 adds [manual release checks, a 35-tool dependency audit and trusted XFCE launchers](docs/SYSPULSE_ALPHA3.md). See [executed alpha.3 validation](docs/SYSPULSE_ALPHA3_VALIDATION.md) for the final 26-suite run, both Ubuntu upgrade checks and exact limits.
+The candidate retains [manual release checks and trusted XFCE launchers](docs/SYSPULSE_ALPHA3.md), adds reviewed cleanup/recovery and read-only scheduling, and expands the dependency audit to 57 tools. The [alpha.3 validation](docs/SYSPULSE_ALPHA3_VALIDATION.md) is historical evidence for that earlier release, not a test receipt for this candidate.
 
 ## What works in this milestone
 
@@ -15,11 +15,11 @@ Alpha.3 adds [manual release checks, a 35-tool dependency audit and trusted XFCE
 - Process list/tree, inspection, sorting, and identity-checked same-user end/force-stop controls.
 - Startup applications with source/state filters, per-user overrides, restore/undo safeguards, and session applicability.
 - Service runtime and startup state, user/system scope, filtering, selected-unit inspector, dependencies, journal access, reviewed actions, and activity history.
-- Thirty-five reviewed catalog tools: all 25 inherited tools plus ten network, security, package, desktop, and boot diagnostics.
+- Fifty-seven reviewed catalog tools: all 35 prior tools plus 22 diagnostics from the supplied Computer Maintenance sources.
 - Responsive task execution, bounded output, read-only cancellation, local reports, and a separate Experimental area for settings-changing catalog tasks.
 - Protected native XFCE settings launchers, interface inspection with local addresses hidden by default, timer inspection, and startup recovery entry points.
 - Manual release checks with explicit review, bounded HTTPS metadata and no automatic package installation.
-- On-demand availability auditing and missing-dependency search for all 35 catalog tools, with inspection that does not execute them.
+- On-demand availability auditing and missing-dependency search for all 57 catalog tools, with inspection that does not execute them.
 
 The interface follows the selected **Precision** identity, **Observatory** monitoring depth, and **Forge** management layout. See [the UI specification](docs/SYSPULSE_UI_SPECIFICATION.md).
 
@@ -58,7 +58,7 @@ CPack supports DEB, executable ZIP, and TGZ. Debian dependency generation normal
 
 There is no telemetry, automatic report upload, automatic cleanup, or background self-update. Opening a page does not perform maintenance. Actions are reviewed in-app, and reports default to summaries that omit command lines and raw diagnostics. Detailed output is local and may contain machine identifiers or filesystem paths: review it before sharing.
 
-The richer category-based cleanup planner, snapshot manager, schedule editor, antivirus integration, and general configuration rollback are future work. Recovery is limited to explicitly supported saved states. Unsupported integrations are disabled or kept separate; a completed check is not a comprehensive security or health guarantee.
+Reviewed thumbnail cleanup/recovery, persistent summaries and fixed read-only diagnostic schedules are implemented in the candidate. Broader cleanup categories, snapshots, antivirus integration and general configuration rollback remain future work. Recovery is limited to explicitly supported saved states; a completed check is not a comprehensive security or health guarantee.
 
 Use **Settings & help → Report a problem** or [open an issue](https://github.com/sudipdasin/tux-steward/issues/new/choose). Nothing is submitted automatically. Include the application version, distribution, XFCE/session type, steps, and whether the issue involved Experimental. Keep confidential details out of public issues.
 

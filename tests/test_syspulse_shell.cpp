@@ -55,7 +55,7 @@ int main(int argc,char** argv) {
         require(availability&&availability->rowCount()==0,"opening settings leaves the availability audit unscanned");
         settingsTabs->setCurrentIndex(2);
         window.findChild<QPushButton*>("refreshCapabilities")->click();
-        require(availability->rowCount()==35,"real guest dependency scan covers all preserved tools");
+        require(availability->rowCount()==tux::actions().size(),"real guest dependency scan covers all preserved and source-integrated tools");
         availability->setCurrentCell(0,0);window.findChild<QPushButton*>("inspectCapabilityTool")->click();
         require(window.currentPageId()=="storage"&&reportTable->rowCount()==0,"availability inspection routes to the actual tool without running it");
         auto* tabs=window.findChild<QTabWidget*>("syspulsePerformanceTabs");

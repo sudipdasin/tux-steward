@@ -42,7 +42,7 @@ int main(int argc,char** argv) {
         return tux::runCommand({self,"--child",mode},ms,std::move(cb));
     };
     try {
-        require(tux::actions().size()==35,"25 inherited tools plus ten SysPulse diagnostics retained");
+        require(tux::actions().size()==57,"35 inherited tools plus 22 reviewed source diagnostics retained");
         QSet<QString> ids;
         for (const auto& a:tux::actions()) {
             ids.insert(a.id);

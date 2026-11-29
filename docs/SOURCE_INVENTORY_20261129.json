@@ -1,0 +1,321 @@
+{
+  "schema": 1,
+  "review_date": "2026-11-29",
+  "policy": "Reference inputs only; no original script, log, configuration value or machine identifier is redistributed or executed.",
+  "files": [
+    {
+      "collection": "attachment",
+      "name": "Brave_Error_Fix.sh",
+      "sha256": "79955a4685f2a9d3ac0736ecd2e115b86daac871c79c643bb1b795303a5cd6ef",
+      "size_bytes": 12741,
+      "lines": 283,
+      "category": "reference-script",
+      "bash_parse": "passed"
+    },
+    {
+      "collection": "attachment",
+      "name": "Complete LInux System Diagnosis, Repair, Cleaner, Optimizer.sh",
+      "sha256": "1bc1dda14d906025b9dbcc8925371a76d8cd2899795b18cc59de912666b3e4b5",
+      "size_bytes": 74456,
+      "lines": 1600,
+      "category": "reference-script",
+      "bash_parse": "passed"
+    },
+    {
+      "collection": "attachment",
+      "name": "Disabling Brave Update Check.sh",
+      "sha256": "e47fe801e059bf1a1a1b672525af87bc156c31db964ec4af5a09642bc536b3c2",
+      "size_bytes": 1611,
+      "lines": 47,
+      "category": "reference-script",
+      "bash_parse": "passed"
+    },
+    {
+      "collection": "attachment",
+      "name": "Fix Keyboard issue in Linux.txt",
+      "sha256": "0d3dfbaaa2ef619086a1056a8351b1bb77257ed616564a9fb81d979c4b740896",
+      "size_bytes": 1927,
+      "lines": 62,
+      "category": "reference-notes"
+    },
+    {
+      "collection": "attachment",
+      "name": "active_window_capture.sh",
+      "sha256": "d55898889ec302729d06ee50601c8d0142098d5b37c65a5bac5568b7750bf674",
+      "size_bytes": 9948,
+      "lines": 267,
+      "category": "reference-script",
+      "bash_parse": "passed"
+    },
+    {
+      "collection": "attachment",
+      "name": "brave_tune.sh",
+      "sha256": "ef9331b6bc6466d2b3814d870190573bdf3a447fc5c335cf769c25b976355d39",
+      "size_bytes": 13320,
+      "lines": 243,
+      "category": "reference-script",
+      "bash_parse": "passed"
+    },
+    {
+      "collection": "attachment",
+      "name": "check_hdd_access.sh",
+      "sha256": "7e38b575a25b4c41232f5f6a687e8c5c4602c8d61b420974c744cc2ceef85e40",
+      "size_bytes": 13701,
+      "lines": 252,
+      "category": "reference-script",
+      "bash_parse": "passed"
+    },
+    {
+      "collection": "attachment",
+      "name": "check_system_logs.sh",
+      "sha256": "7510fd0beb1edc053b2130c545c9773259ad9a0396caad38494ab53bba7047a1",
+      "size_bytes": 1253,
+      "lines": 46,
+      "category": "reference-script",
+      "bash_parse": "passed"
+    },
+    {
+      "collection": "attachment",
+      "name": "claude desktop manage.txt",
+      "sha256": "1c4a4e5cbe31966635fc74f8bfb09fdced0f9d18e8d75ed328067d1ba99454a3",
+      "size_bytes": 8950,
+      "lines": 247,
+      "category": "reference-script",
+      "bash_parse": "passed"
+    },
+    {
+      "collection": "attachment",
+      "name": "diagnose.sh",
+      "sha256": "48230bd271accbe93f4a34faf3659de150ddc4d92dcb754bd76b9791382cdcbc",
+      "size_bytes": 14549,
+      "lines": 297,
+      "category": "reference-script",
+      "bash_parse": "passed"
+    },
+    {
+      "collection": "attachment",
+      "name": "install-antigravity.sh",
+      "sha256": "357759121b98c3f06db3ae43f338f84e912816eac514e84ccdc5db03562feead",
+      "size_bytes": 2313,
+      "lines": 80,
+      "category": "reference-script",
+      "bash_parse": "passed"
+    },
+    {
+      "collection": "attachment",
+      "name": "setup_hdd_standby.sh",
+      "sha256": "22590291c102c0c07fde7789935b80c2d67221cc8963ad858bd0f5c30585d933",
+      "size_bytes": 893,
+      "lines": 35,
+      "category": "reference-script",
+      "bash_parse": "passed"
+    },
+    {
+      "collection": "attachment",
+      "name": "sysdiag.sh — System Diagnostics, Deep Cleaner, Repair & Performance Optimizer.sh",
+      "sha256": "d76fc2db433dc37fbd6369d59e7c3201551d01356c523c1ebc17b14f12091eed",
+      "size_bytes": 77714,
+      "lines": 1618,
+      "category": "reference-script",
+      "bash_parse": "passed"
+    },
+    {
+      "collection": "attachment",
+      "name": "system_brave_wizard.sh",
+      "sha256": "d81dfe4327e86bad0d3f634c2079b51c898c162567bebdffa5c3504b6998d40e",
+      "size_bytes": 13589,
+      "lines": 384,
+      "category": "reference-script",
+      "bash_parse": "passed"
+    },
+    {
+      "collection": "project-source",
+      "name": "input-toggle-gui.sh",
+      "sha256": "0478d17117dfa6ef01a096fb7e41a7ccd8331405ee0bd1ad651f482a729fc567",
+      "size_bytes": 10361,
+      "lines": 249,
+      "category": "reference-script",
+      "bash_parse": "passed"
+    },
+    {
+      "collection": "project-source",
+      "name": "check_system_logs.sh",
+      "sha256": "7510fd0beb1edc053b2130c545c9773259ad9a0396caad38494ab53bba7047a1",
+      "size_bytes": 1253,
+      "lines": 46,
+      "category": "reference-script",
+      "bash_parse": "passed",
+      "duplicate_of": "attachment:check_system_logs.sh"
+    },
+    {
+      "collection": "project-source",
+      "name": "Optimize-clean-and-Task-Shedule-Files-Weekly-Linux-Mint-HDD",
+      "sha256": "75c52afb2d55bf5696955c4db725fec0650b5eda052b6e74c1e523e04df7dc05",
+      "size_bytes": 520,
+      "lines": 16,
+      "category": "reference-notes"
+    },
+    {
+      "collection": "project-source",
+      "name": "Optimize-clean-and-Task-Shedule-Files-Weekly-Linux-Mint-SSD",
+      "sha256": "3bf42aae6bf40d79ba9273798dd45ab9195a1a57997c0f518b4c6fe4f256b564",
+      "size_bytes": 1323,
+      "lines": 43,
+      "category": "reference-notes"
+    },
+    {
+      "collection": "project-source",
+      "name": "check-and-fix-file-system",
+      "sha256": "bb1cf7cf8a7efac6f5774266ee2f2f8f56fc20ec60a85f1c2bccd37f0cdee052",
+      "size_bytes": 506,
+      "lines": 25,
+      "category": "reference-notes"
+    },
+    {
+      "collection": "project-source",
+      "name": "check_system_logs.sh",
+      "sha256": "7510fd0beb1edc053b2130c545c9773259ad9a0396caad38494ab53bba7047a1",
+      "size_bytes": 1253,
+      "lines": 46,
+      "category": "reference-script",
+      "bash_parse": "passed",
+      "duplicate_of": "attachment:check_system_logs.sh"
+    },
+    {
+      "collection": "project-source",
+      "name": "Gaming-Setup-Script-for-Linux-Mint-XFCE.txt",
+      "sha256": "ae7b0765097acff380b2d07dee8aaa9f76dfebf5c9a9108f8a6fcf0bdf89b396",
+      "size_bytes": 1586,
+      "lines": 31,
+      "category": "reference-script",
+      "bash_parse": "passed"
+    },
+    {
+      "collection": "project-source",
+      "name": "Complete-XFCE-Optimization-Script-for-Intel-i3-Laptop-SSD.txt",
+      "sha256": "7a6ae5148857f5dacc9a1d69373a02ec8b7eefd47a50cb6ac2b40f8289840369",
+      "size_bytes": 1297,
+      "lines": 44,
+      "category": "reference-script",
+      "bash_parse": "passed"
+    },
+    {
+      "collection": "project-source",
+      "name": "Complete-XFCE-Optimization-Script-for-Intel-i3-Laptop-SSD.txt",
+      "sha256": "7a6ae5148857f5dacc9a1d69373a02ec8b7eefd47a50cb6ac2b40f8289840369",
+      "size_bytes": 1297,
+      "lines": 44,
+      "category": "reference-script",
+      "bash_parse": "passed",
+      "duplicate_of": "project-source:Complete-XFCE-Optimization-Script-for-Intel-i3-Laptop-SSD.txt"
+    },
+    {
+      "collection": "project-source",
+      "name": "suite_config",
+      "sha256": "51da15883895af627b7d5e2693ddb4bb87ba0be679ff5e9c9468eb5702956e8b",
+      "size_bytes": 36,
+      "lines": 1,
+      "category": "private-configuration"
+    },
+    {
+      "collection": "project-source",
+      "name": "installer.sh",
+      "sha256": "7d480e750588199978c22576e775b04a762c9f31cea3a3622487b0cbf4db65d5",
+      "size_bytes": 6688,
+      "lines": 197,
+      "category": "reference-script",
+      "bash_parse": "passed"
+    },
+    {
+      "collection": "project-source",
+      "name": "live_debug_trace.txt",
+      "sha256": "18cd125c0c13e08b2b1851f71761858a67c887d8bfca9a512a9df31ecdfbff7b",
+      "size_bytes": 7831,
+      "lines": 251,
+      "category": "diagnostic-log"
+    },
+    {
+      "collection": "project-source",
+      "name": "Run_Installer.sh",
+      "sha256": "c0034e923e4f03fff3a4c43e7c588fb5b6d8e2f96c31e908937e96adf72d5986",
+      "size_bytes": 112,
+      "lines": 4,
+      "category": "reference-script",
+      "bash_parse": "passed"
+    },
+    {
+      "collection": "project-source",
+      "name": "wine_game_installer_debug.log",
+      "sha256": "5e11cd3b1747eecbca6c4ab0b3b8885b13be2af7eceadac75aa9e775b918864d",
+      "size_bytes": 36736,
+      "lines": 898,
+      "category": "diagnostic-log"
+    },
+    {
+      "collection": "project-source",
+      "name": "installer.sh",
+      "sha256": "7d480e750588199978c22576e775b04a762c9f31cea3a3622487b0cbf4db65d5",
+      "size_bytes": 6688,
+      "lines": 197,
+      "category": "reference-script",
+      "bash_parse": "passed",
+      "duplicate_of": "project-source:installer.sh"
+    },
+    {
+      "collection": "project-source",
+      "name": "live_debug_trace.txt",
+      "sha256": "18cd125c0c13e08b2b1851f71761858a67c887d8bfca9a512a9df31ecdfbff7b",
+      "size_bytes": 7831,
+      "lines": 251,
+      "category": "diagnostic-log",
+      "duplicate_of": "project-source:live_debug_trace.txt"
+    },
+    {
+      "collection": "project-source",
+      "name": "Run_Installer.sh",
+      "sha256": "c0034e923e4f03fff3a4c43e7c588fb5b6d8e2f96c31e908937e96adf72d5986",
+      "size_bytes": 112,
+      "lines": 4,
+      "category": "reference-script",
+      "bash_parse": "passed",
+      "duplicate_of": "project-source:Run_Installer.sh"
+    },
+    {
+      "collection": "project-source",
+      "name": "wine_game_installer_debug.log",
+      "sha256": "5e11cd3b1747eecbca6c4ab0b3b8885b13be2af7eceadac75aa9e775b918864d",
+      "size_bytes": 36736,
+      "lines": 898,
+      "category": "diagnostic-log",
+      "duplicate_of": "project-source:wine_game_installer_debug.log"
+    },
+    {
+      "collection": "project-source",
+      "name": "batch_system_brave_20261125_074757.log",
+      "sha256": "17d7fc7481504a472a9ad6c47b8dd77a6661fbfea1d24b1b639f1be1f812ffcb",
+      "size_bytes": 4553,
+      "lines": 82,
+      "category": "diagnostic-log"
+    },
+    {
+      "collection": "project-source",
+      "name": "batch_system_brave_setup.sh",
+      "sha256": "c2c2a8eec5dfb8732f8c1fee8f6830f603a0af13e73b93f28d9877a82e1eba6c",
+      "size_bytes": 5829,
+      "lines": 193,
+      "category": "reference-script",
+      "bash_parse": "passed"
+    },
+    {
+      "collection": "project-source",
+      "name": "system_brave_optimize_20261125_074230.log",
+      "sha256": "ca7ef203bccafebf1584089c84f0536e2dce8cc797ec416cd56901011eb17b8f",
+      "size_bytes": 1846,
+      "lines": 32,
+      "category": "diagnostic-log"
+    }
+  ],
+  "file_count": 35,
+  "unique_content_count": 28,
+  "duplicate_count": 7
+}

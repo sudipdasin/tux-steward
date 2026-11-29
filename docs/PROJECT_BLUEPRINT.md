@@ -32,7 +32,11 @@ Opening the app, navigating or inspecting a result must not start maintenance. S
 4. Confirm that publication cannot invoke prohibited CI. Create the version tag at the verified revision and publish/upload directly under standing approval. Do not silently rewrite historical downloads.
 5. Verify the published release, its tag target and every asset's filename, byte size and digest against the prepared files. Only then report the live release URL and update current download/status documentation.
 
-## Current verified checkpoint and remaining work
+## Current development and source review
+
+On 29 November 2026, all 35 current Computer Maintenance inputs were inventoried (28 unique contents and seven duplicates). Development candidate `3.1.0-rc.2` adds 22 read-only diagnostics to the preserved 35-tool catalog, using the shared reviewed runner and privacy controls. See [source decisions](SOURCE_INTEGRATION_20261129.md) and [input hashes](SOURCE_INVENTORY_20261129.json). Automatic tuning, browser downgrade/update blocking, disk power changes, arbitrary installers and shortcut/GRUB mutations are outside this integration. Development does not establish validation or publication; those require the separate execution receipt.
+
+## Historical published checkpoint and remaining work
 
 Published `3.0.0-alpha.3` tag/source commit: `4851c3bae00093cafe0a843af80a11d72699d9bb`, source tree `3757945b9e38ca654fea254436cc04de933da5a1`. Final application sources match the immutable tested checkpoint `6b1bbdb618090aac846c6a9de0af23ba48695e72` (remote `b1609de4ad0292e1027da0eda5804dced71d34a6`, tree `1eb56121b903fe7145e3b2f9d06e56018abe446f`). Later publication documentation changes no application/header/test/CMake files.
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.1.0-rc.2 — 2026-11-29
+
+- Reviewed all 35 supplied Computer Maintenance inputs, identified 28 unique contents and recorded a privacy-preserving source inventory.
+- Added 22 read-only CPU, swap, pressure, kernel-memory, disk/USB/I/O, Brave package/update/policy-file, input/boot and XFCE shortcut/compositor diagnostics; the shared catalog now contains 57 tools.
+- Preserved reviewed execution, availability auditing, bounded output, cancellation, summary privacy and all inherited features. No task is added to an enabled schedule.
+- Kept machine-specific tuning, forced disk standby, browser downgrade/update blocking, arbitrary installation, profile deletion and automatic shortcut/GRUB changes out of supported execution.
+- Added regressions for all new tools, literal argument handling, cancelled reviews, missing dependencies, failed checks and redacted summaries.
+
 ## 3.1.0-rc.1 — 2026-11-27
 
 - Complete reviewed thumbnail-cache maintenance with write-ahead private recovery, identity checks, conflict-preserving restore and separately confirmed permanent removal.
