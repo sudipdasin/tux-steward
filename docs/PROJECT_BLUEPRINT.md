@@ -3,9 +3,12 @@
 Current continuation: **3.2.0-beta.1** is merged and verified, with 15 direct C++ diagnostics, three explicitly reviewed native presets, 34 passing suites and dual-VM install/XFCE evidence. [Execution receipt](NATIVE_DIAGNOSTICS_VALIDATION_20261130.md); [six-file publication receipt](releases/3.2.0-beta.1.json). The public beta and exact source tag are independently verified after explicit owner approval.
 
 
-Owner directive updated: 26 November 2026. Maintained repository: `sudipdasin/tux-steward`. SysPulse is the XFCE-first C++17/Qt successor to Tux Steward. Developer credit remains Sudip Das; the application is GPL-3.0-or-later.
+Owner release directive expanded across all projects: 30 November 2026. Maintained repository: `sudipdasin/tux-steward`. SysPulse is the XFCE-first C++17/Qt successor to Tux Steward. Developer credit remains Sudip Das; the application is GPL-3.0-or-later.
 
 ## Standing release authorization
+
+The owner granted full standing authorization on **30 November 2026** for **release publication across all current and future projects/releases**. [Canonical authorization record](GLOBAL_RELEASE_AUTHORIZATION_20261130.md). Use each project's established release destinations, complete its verification/acceptance requirements, and publish without a new routine release-permission question. GitHub Actions and CircleCI remain restricted; platform-required confirmations still apply.
+
 
 The owner's instruction is **"releases are always approved"**. This is persistent authorization for routine releases of this project and its maintained versions. Do not ask for the same release approval again after preparing and verifying an appropriate release.
 

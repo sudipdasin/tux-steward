@@ -16,6 +16,9 @@ An alpha may be delivered for exploratory testing with explicit missing gates. B
 
 ## Publication and feedback
 
+On **30 November 2026**, the owner explicitly expanded standing authorization to **all release publication for all projects**, including future projects and versions. [Recorded owner instruction and scope](GLOBAL_RELEASE_AUTHORIZATION_20261130.md). Proceed after required project checks, without another project-level approval request for each release. This supersedes older publication-approval gates; testing/acceptance requirements and platform-enforced confirmations still apply.
+
+
 The owner's standing instruction of 26 November 2026 is: **"releases are always approved"**. Routine release publication for this project is already authorized. After the relevant verification gates pass, commit the changes and publish the appropriate alpha, beta, release candidate or stable version without requesting release approval again. This includes creating a version tag at the verified source revision, preparing/publishing the release, uploading native binaries, corresponding application source and checksums, and updating release notes and download links. See the [project blueprint](PROJECT_BLUEPRINT.md).
 
 Standing approval does not waive execution evidence, accurate maturity/platform labels, source/runtime provenance, privacy, immutable historical artifacts or the prohibition on GitHub Actions and CircleCI. Do not create a tag or release event that could execute an old hosted workflow. If a higher-priority tool policy explicitly blocks an action, finish unaffected work, identify the exact blocked action and stated reason, and request only the authorization that policy requires; do not invent another project-level approval gate.

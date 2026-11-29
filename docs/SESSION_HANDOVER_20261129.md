@@ -1,5 +1,9 @@
 # SysPulse source-integration handover
 
+## Cross-project authorization update — 30 November 2026
+
+The owner's latest explicit instruction grants full standing release-publication authorization for all current and future projects/releases. [Exact instruction and operating scope](GLOBAL_RELEASE_AUTHORIZATION_20261130.md). AGENTS.md, the blueprint and release policy now record the expanded scope. Do not ask for routine per-release project approval; retain required tests, accurate maturity labels, existing CI/cost/credential/privacy rules and any platform-enforced confirmations. This documentation-only update changes no application or release artifact.
+
 ## Latest continuation — 30 November 2026
 
 Application source merged to remote main: `43cef7c449949ac8ab36b4c7bc8854426668bf75`, tree `f19802ae271b9b6e6c62c7cab050668c75d31f42`, version `3.2.0-beta.1` / DEB `3.2.0~beta1`. Local development history is preserved under `archive/native-kernel-local-2b8ca33`. Do not resume an older worktree as current source.
