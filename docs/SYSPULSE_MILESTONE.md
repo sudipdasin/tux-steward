@@ -10,7 +10,7 @@ SysPulse completes the inspect → review → act → supported recovery → sav
 - Reviewed per-user read-only diagnostic schedules with fixed presets, hourly/daily/weekly cadence, optional AC gating, explicit enable/disable and actual runtime/startup-state checks.
 - The existing live CPU/per-core/memory/swap/disk/network monitoring, process identity safeguards, startup override recovery, service management, manual release review, tool-availability audit and native XFCE settings launchers.
 - All 35 inherited catalog tools plus 22 read-only diagnostics from the [reviewed Computer Maintenance sources](SOURCE_INTEGRATION_20261129.md), for 57 tools in total. No diagnostic is silently added to an existing schedule.
-- Native packaging with monotonic Debian version `3.1.0~rc1`, plus the three retained compatibility applications and normal-user diagnostic helper.
+- Native packaging with monotonic Debian version `3.1.0~rc2`, plus the three retained compatibility applications and normal-user diagnostic helper.
 
 Read [the candidate feature guide](SYSPULSE_RC1.md) for operation, storage scope and recovery limits. Settings-changing catalog tools remain in Experimental; the new timer cannot run them. Opening the app starts no maintenance or automatic update check. An explicitly enabled diagnostic timer runs independently of the GUI.
 

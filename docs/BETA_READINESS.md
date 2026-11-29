@@ -1,4 +1,6 @@
-# Beta readiness — 2.4.0-beta.1
+# Historical beta readiness — 2.4.0-beta.1
+
+This document preserves the older Tux Steward beta record. Its version, suite counts and hosted-workflow statements are historical and do not define current SysPulse readiness. Use [the current C++ port/development audit](CPP_PORT_READINESS_20261129.md), [executed rc.2 validation](SOURCE_INTEGRATION_VALIDATION_20261129.md) and [current release policy](RELEASE_POLICY.md). GitHub Actions and CircleCI are now archived/disabled; do not dispatch the historical workflows described below.
 
 This is a public testing beta. Automated checks cover key behavior, but the real desktop gates below remain unverified. Experimental workflows are grouped separately in both applications.
 Local CPack does not publish. Owner-created beta tags trigger VM-gated prerelease publication; repository visibility is unchanged.

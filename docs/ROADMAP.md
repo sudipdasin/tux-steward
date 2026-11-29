@@ -1,5 +1,17 @@
 # Roadmap
 
+## Current SysPulse checkpoint
+
+SysPulse 3.1.0-rc.2 is a native C++17/Qt5 application. The original Python runtime port is complete, all 25 original actions are retained, and the catalog now contains 57 tools. See [the development-readiness audit](CPP_PORT_READINESS_20261129.md) and [31-suite/dual-VM execution evidence](SOURCE_INTEGRATION_VALIDATION_20261129.md).
+
+Delivered since the earlier roadmap: the SysPulse shell/monitoring/management integration, availability auditing, manual release review, reviewed thumbnail maintenance/recovery, persistent summaries, fixed read-only diagnostic schedules and 22 additional read-only diagnostics. Native Ubuntu-ABI packages and their corresponding source/evidence/checksums are published.
+
+Development can proceed in verified native batches. Remaining certification work covers actual Mint hardware, privileged authorization, real optional-utility measurements and additional targets such as Wayland. Signed automatic update installation and broader scoped repair/tuning remain feature work. Existing manual update checks do not install packages automatically.
+
+## Historical roadmap context
+
+The milestones and older next-step/version references below are retained as history, not current blockers or a current release schedule.
+
 Delivered foundations:
 - 0.2.0: C++17 / Qt Widgets migration, CMake and native tests.
 - 0.3.0: standalone Tux Task Manager with same-user process controls.

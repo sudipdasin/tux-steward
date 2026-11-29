@@ -2,6 +2,8 @@
 
 The Computer Maintenance source-integration batch is complete. Fetch the current remote `main` before work; older local `main`, alpha and release-candidate worktrees can predate the maintained source. The repository is `sudipdasin/tux-steward`.
 
+The subsequent [C++ port and development-readiness audit](CPP_PORT_READINESS_20261129.md) confirms the original Python application runtime is fully replaced and all 25 original action argument vectors/safety flags are retained in the 57-action C++ catalog. No current development blocker was found; the document separates remaining hardware/authorization certification and feature work. Generated legacy bytecode was moved outside the active checkout and stale readiness/version documentation was corrected. These follow-up changes do not alter application, header, test, asset or CMake files or rewrite the published release.
+
 The old local main at `13669e6` belonged to unrelated historical Git ancestry. Its committed history was preserved locally as `archive/pre-syspulse-main-13669e6`, and a clean local main was created to track the authoritative remote. No unrelated-history merge, history deletion or force push was used. Do not confuse that archive with the maintained application checkpoint.
 
 - Published application: **3.1.0-rc.2**, immutable tag `v3.1.0-rc.2`, commit `d64f64a36038946cce8cd1f11577232fb9cb7e77`, tree `872501585e5fde1823a51c081bf00f1b3dc7b86a`.

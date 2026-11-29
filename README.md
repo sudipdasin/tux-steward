@@ -6,6 +6,8 @@ SysPulse brings performance monitoring, startup and service management, desktop 
 
 Current development milestone: **3.1.0-rc.2**. This is experimental software. Read [the maintenance guide](docs/SYSPULSE_RC1.md) and [the source integration](docs/SOURCE_INTEGRATION_20261129.md) for supported workflows and remaining limits. Published alpha downloads below are older immutable builds.
 
+The original Python application runtime is fully ported to C++17/Qt5. See [the current development-readiness audit](docs/CPP_PORT_READINESS_20261129.md) for retained functionality, verified evidence and remaining release-certification work.
+
 The candidate retains [manual release checks and trusted XFCE launchers](docs/SYSPULSE_ALPHA3.md), adds reviewed cleanup/recovery and read-only scheduling, and expands the dependency audit to 57 tools. The [alpha.3 validation](docs/SYSPULSE_ALPHA3_VALIDATION.md) is historical evidence for that earlier release, not a test receipt for this candidate.
 
 ## What works in this milestone
