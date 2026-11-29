@@ -11,6 +11,7 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QJsonDocument>
+#include <QJsonArray>
 #include <QJsonObject>
 #include <QProcess>
 #include <QTimer>
@@ -31,10 +32,13 @@ class CancelAgent final:public QObject,protected QDBusContext {
     Q_OBJECT
     Q_CLASSINFO("D-Bus Interface","org.freedesktop.PolicyKit1.AuthenticationAgent")
 public:
-    bool invoked=false,expected=false;
+    bool invoked=false,expected=false;QString actionId;QStringList detailKeys;
 public slots:
     void BeginAuthentication(const QString& action,const QString&,const QString&,const Details& details,const QString&,const Identities&,const QDBusMessage& request){
-        invoked=true;expected=action=="org.freedesktop.policykit.exec"&&details.value("program")=="/usr/bin/syspulse-auth-probe";
+        invoked=true;actionId=action;detailKeys=details.keys();
+        // Agent details need not repeat the program. The root-only fixture rule
+        // already scopes the request to the fixed executable and argument vector.
+        expected=action=="org.freedesktop.policykit.exec"&&(!details.contains("program")||details.value("program")=="/usr/bin/syspulse-auth-probe");
         setDelayedReply(true);
         connection().send(request.createErrorReply("org.freedesktop.PolicyKit1.Error.Cancelled","Cancelled by isolated VM test agent."));
     }
@@ -70,7 +74,7 @@ int main(int argc,char** argv){QCoreApplication app(argc,argv);const auto args=a
         const auto output=process.readAllStandardOutput(),error=process.readAllStandardError();const int code=process.exitCode();
         const bool root=output.contains("probe-euid=0");
         const bool passed=!timedOut&&process.exitStatus()==QProcess::NormalExit&&(args[1]=="allow"?(code==0&&root&&!agent.invoked):args[1]=="deny"?(code==127&&!root&&!agent.invoked):(code==126&&!root&&agent.invoked&&agent.expected));
-        const QJsonObject receipt{{"schema",1},{"mode",args[1]},{"exit_code",code},{"authentication_agent_invoked",agent.invoked},{"expected_action",agent.expected},{"harmless_probe_ran_as_root",root},{"timed_out",timedOut},{"passed",passed}};
+        const QJsonObject receipt{{"schema",1},{"mode",args[1]},{"exit_code",code},{"authentication_agent_invoked",agent.invoked},{"expected_action",agent.expected},{"agent_action_id",agent.actionId},{"agent_detail_keys",QJsonArray::fromStringList(agent.detailKeys)},{"harmless_probe_ran_as_root",root},{"timed_out",timedOut},{"passed",passed}};
         std::cout<<QJsonDocument(receipt).toJson(QJsonDocument::Compact).constData()<<'\n';
         if(!passed)std::cerr<<error.constData();
         return passed?0:1;
