@@ -1,6 +1,14 @@
 # Release validation status
 
-Checked 2026-11-27.
+Checked 2026-11-29.
+
+## 3.1.0-rc.2: source integration published and verified
+
+[Public release candidate](https://github.com/sudipdasin/tux-steward/releases/tag/v3.1.0-rc.2), published 29 November 2026 at 21:18 IST. Tag target: `d64f64a36038946cce8cd1f11577232fb9cb7e77`; complete tree: `872501585e5fde1823a51c081bf00f1b3dc7b86a`. The frozen VM source commit has the identical complete Git tree.
+
+All 31 regression suites, native DEB/ZIP/TGZ verification, both Ubuntu userspace installation/upgrade/XFCE/removal/reinstall matrices, 268 source-tool checks per target and the real Ubuntu 24.04 user-timer workflow passed. Independent post-publication verification matched all six uploads, their names, sizes and server SHA-256 digests, five canonical-checksummed payloads and the exact tag commit. See [validation](SOURCE_INTEGRATION_VALIDATION_20261129.md), [source decisions](SOURCE_INTEGRATION_20261129.md) and [publication receipt](releases/3.1.0-rc.2.json).
+
+Physical Mint hardware, stock distribution kernels, Wayland, administrator-action certification and optional utility runtime coverage remain open. No GitHub Actions or CircleCI was used.
 
 ## 3.0.0-alpha.3: manual updates and availability audit published
 

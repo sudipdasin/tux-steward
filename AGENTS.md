@@ -11,3 +11,5 @@ SysPulse is an XFCE-first native C++ Linux system/administration suite built on 
 - Keep settings-changing catalog workflows in Experimental until their supported environments are verified. State runtime capability limits honestly. Never treat test fixtures or generated UI mockups as proof of real functionality.
 - No telemetry or automatic uploads. Reports default to redacted summaries; raw details require fresh opt-in. Never promise universal undo or retroactive updates to historical release artifacts.
 - Separate UI, collectors, planning, execution and reports. Use C++17 and the existing Qt foundation. Development tooling is separate from application runtime.
+
+- For new Computer Maintenance sources, inspect and hash/deduplicate reference inputs, map useful functions to guarded native workflows and document deferred behavior. Never execute uploaded all-in-one maintenance scripts as an ingestion step or copy private logs/configuration into source. Start from the current remote main and the latest handover; old local worktrees may predate the maintained release.

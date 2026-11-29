@@ -25,17 +25,17 @@ The interface follows the selected **Precision** identity, **Observatory** monit
 
 ## Testing and installation
 
-The [3.0.0-alpha.3 Ubuntu / XFCE testing release](https://github.com/sudipdasin/tux-steward/releases/tag/v3.0.0-alpha.3) is live with a native amd64 DEB, executable ZIP/TGZ, corresponding source, VM evidence and checksums. All six published assets were independently verified. Read [download guidance](docs/SYSPULSE_DOWNLOADS.md) and [the Ubuntu validation matrix](docs/SYSPULSE_ALPHA3_VALIDATION.md).
+The [3.1.0-rc.2 testing release](https://github.com/sudipdasin/tux-steward/releases/tag/v3.1.0-rc.2) contains a native amd64 DEB, executable ZIP/TGZ, corresponding application source, verification evidence and checksums. All six uploads and the exact tag target were independently verified. Read [the validation record](docs/SOURCE_INTEGRATION_VALIDATION_20261129.md), [download guidance](docs/SYSPULSE_DOWNLOADS.md) and [publication receipt](docs/releases/3.1.0-rc.2.json).
 
-The DEB was built on Ubuntu 22.04 and the same final file passed alpha.2 → alpha.3 upgrades, exact installed-byte checks, XFCE launch, removal and fresh reinstallation on Ubuntu 22.04 and 24.04 real VMs. It is the native testing download for the owner's Mint 22.3 XFCE 64-bit system; actual Mint hardware remains untested. Verify the checksum before installation:
+All 31 regression suites passed. The same final DEB passed alpha.3 upgrades, installed-byte comparison, configuration preservation, real XFCE desktop-entry launch, removal and reinstallation on Ubuntu 22.04 and 24.04 userspace in isolated VMs. The build uses Ubuntu 22.04 runtime libraries. These guests use a separate Debian kernel; actual Mint 22.3 hardware and stock Ubuntu kernels remain unverified.
 
 ```sh
-sudo apt install ./syspulse-3.0.0-alpha.3-x86_64-ubuntu-22.04.deb
+sudo apt install ./syspulse-3.1.0-rc.2-x86_64-ubuntu-22.04.deb
 ```
 
-Open SysPulse from the desktop menu as your normal user, or run `syspulse`. Native packages use system runtime libraries. They replace the legacy tux-steward package and retain personal settings on removal. The compatibility executables remain tux-steward, tux-task-manager and tux-setup; the old wizard manages those legacy programs, not a new SysPulse installation.
+Open SysPulse from the desktop menu as your normal user, or run `syspulse`. Native packages use system runtime libraries and include the fixed diagnostic helper plus the three compatibility applications. Removal retains personal settings, reports and recovery data. Disable an enabled diagnostic timer before uninstalling. The legacy setup wizard manages its original compatibility programs.
 
-The previous alpha.1 native packages target Debian 13 and must not be installed as Mint/Ubuntu packages. Historical releases remain immutable. Full Mint/hardware, login, PolicyKit and Wayland verification remains open; see the exact evidence before testing settings-changing workflows.
+The [published alpha.3](https://github.com/sudipdasin/tux-steward/releases/tag/v3.0.0-alpha.3) and earlier downloads remain immutable historical builds. Debian-13-only alpha.1 packages must not be installed as Mint/Ubuntu packages. Full hardware, login, PolicyKit and Wayland certification remains open; settings-changing catalog workflows stay Experimental.
 
 ## Build and verify in a VM
 

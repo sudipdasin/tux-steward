@@ -1,4 +1,12 @@
-# SysPulse 3.0.0-alpha.3: Ubuntu / XFCE testing downloads
+# SysPulse 3.1.0-rc.2 testing downloads
+
+[Open the verified release candidate](https://github.com/sudipdasin/tux-steward/releases/tag/v3.1.0-rc.2). The native amd64 Ubuntu-ABI DEB is the testing package for Ubuntu/Mint-family systems. The identical final file passed real XFCE launch, upgrade, removal and reinstallation on Ubuntu 22.04 and 24.04 userspace. Physical Mint hardware remains unverified. See [executed validation](SOURCE_INTEGRATION_VALIDATION_20261129.md) and [the six-asset publication receipt](releases/3.1.0-rc.2.json).
+
+Choose `syspulse-3.1.0-rc.2-x86_64-ubuntu-22.04.deb`, verify its SHA-256 against the release's `SHA256SUMS`, and install with APT. ZIP/TGZ contain native executables using system libraries; corresponding source and verification evidence are separate attachments. This is a pre-release, not stable certification.
+
+The guidance below describes the immutable earlier alpha.3 download and must not be mistaken for the current package.
+
+## Historical 3.0.0-alpha.3: Ubuntu / XFCE testing downloads
 
 [Open the published alpha.3 release](https://github.com/sudipdasin/tux-steward/releases/tag/v3.0.0-alpha.3). This is an experimental native C++17/Qt application, not a stable release. The source tag is `4851c3bae00093cafe0a843af80a11d72699d9bb`. All six uploaded assets were verified against their exact prepared names, sizes and SHA-256 digests; the canonical checksum list covers five payloads. See [publication receipt](releases/3.0.0-alpha.3.json).
 

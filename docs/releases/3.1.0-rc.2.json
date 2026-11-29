@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "version": "3.1.0-rc.2",
+  "release_id": 462462957,
+  "repository": "sudipdasin/tux-steward",
+  "html_url": "https://github.com/sudipdasin/tux-steward/releases/tag/v3.1.0-rc.2",
+  "tag": "v3.1.0-rc.2",
+  "source_commit": "d64f64a36038946cce8cd1f11577232fb9cb7e77",
+  "source_tree": "872501585e5fde1823a51c081bf00f1b3dc7b86a",
+  "vm_archive_commit": "f2c38ab1c433849b1b0c2832b9fdc77b83f351ca",
+  "draft": false,
+  "prerelease": true,
+  "published_at": "2026-11-29T15:48:07Z",
+  "verified_assets": 6,
+  "verified_payloads": 5,
+  "regression_suites_passed": 31,
+  "source_tool_checks_per_target": 268,
+  "target_userspaces": [
+    "Ubuntu 22.04.5",
+    "Ubuntu 24.04.5"
+  ],
+  "vm_kernel": "6.12.107+deb13-amd64",
+  "assets": [
+    {
+      "name": "SHA256SUMS",
+      "size": 536,
+      "digest": "sha256:4c9810cd5295390f6afc1be19d99c5f17c37bc27ea84ea6c154834c15f37afaa",
+      "browser_download_url": "https://github.com/sudipdasin/tux-steward/releases/download/v3.1.0-rc.2/SHA256SUMS"
+    },
+    {
+      "name": "syspulse-3.1.0-rc.2-source.tar.gz",
+      "size": 296598,
+      "digest": "sha256:c45d0dc2988c6d649614de592d11da371717d1b0c32f09659ef93971db5e85ce",
+      "browser_download_url": "https://github.com/sudipdasin/tux-steward/releases/download/v3.1.0-rc.2/syspulse-3.1.0-rc.2-source.tar.gz"
+    },
+    {
+      "name": "syspulse-3.1.0-rc.2-verification.zip",
+      "size": 243129,
+      "digest": "sha256:3a21c700381ed0a8f19f26eda420bbefda634f94ba594b351ac14e657b853844",
+      "browser_download_url": "https://github.com/sudipdasin/tux-steward/releases/download/v3.1.0-rc.2/syspulse-3.1.0-rc.2-verification.zip"
+    },
+    {
+      "name": "syspulse-3.1.0-rc.2-x86_64-ubuntu-22.04.deb",
+      "size": 891436,
+      "digest": "sha256:a9a3ffdd970f40249b1924591355b9c10c69bbaf450acdef27280c6d2149fe0e",
+      "browser_download_url": "https://github.com/sudipdasin/tux-steward/releases/download/v3.1.0-rc.2/syspulse-3.1.0-rc.2-x86_64-ubuntu-22.04.deb"
+    },
+    {
+      "name": "syspulse-3.1.0-rc.2-x86_64-ubuntu-22.04.tar.gz",
+      "size": 890369,
+      "digest": "sha256:0de0f4c5588826f29d5fbc34d69c24500810b7f9f7fcf853e66c3c3e1318cef2",
+      "browser_download_url": "https://github.com/sudipdasin/tux-steward/releases/download/v3.1.0-rc.2/syspulse-3.1.0-rc.2-x86_64-ubuntu-22.04.tar.gz"
+    },
+    {
+      "name": "syspulse-3.1.0-rc.2-x86_64-ubuntu-22.04.zip",
+      "size": 896836,
+      "digest": "sha256:d355bce2c8bdcc53260003f6f7dc27d7227043ade9736690a096eeb162d00f5e",
+      "browser_download_url": "https://github.com/sudipdasin/tux-steward/releases/download/v3.1.0-rc.2/syspulse-3.1.0-rc.2-x86_64-ubuntu-22.04.zip"
+    }
+  ]
+}

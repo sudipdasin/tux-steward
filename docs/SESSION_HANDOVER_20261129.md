@@ -1,0 +1,24 @@
+# SysPulse source-integration handover
+
+The Computer Maintenance source-integration batch is complete. Fetch the current remote `main` before work; older local `main`, alpha and release-candidate worktrees can predate the maintained source. The repository is `sudipdasin/tux-steward`.
+
+- Published application: **3.1.0-rc.2**, immutable tag `v3.1.0-rc.2`, commit `d64f64a36038946cce8cd1f11577232fb9cb7e77`, tree `872501585e5fde1823a51c081bf00f1b3dc7b86a`.
+- The frozen build input commit `f2c38ab1c433849b1b0c2832b9fdc77b83f351ca` has the identical complete Git tree. Publication/receipt documentation follows without modifying application/header/test/CMake files.
+- Reviewed all 35 current attachments/project-source files: 28 unique contents and seven duplicates. See [inventory](SOURCE_INVENTORY_20261129.json) and [source decisions](SOURCE_INTEGRATION_20261129.md). Private originals remain reference inputs and must not be imported or executed.
+- Added 22 read-only native catalog diagnostics; all 35 previous tools and core monitoring, management, maintenance/recovery, summaries and fixed schedules remain. No new task enters an existing schedule.
+- [Validation](SOURCE_INTEGRATION_VALIDATION_20261129.md): 31/31 suites, 268 source checks per target, verified native packages, real Ubuntu 22.04/24.04 userspace upgrade/XFCE/remove/reinstall checks, 15 real user-timer checks and six-asset publication verification passed.
+- [Release](https://github.com/sudipdasin/tux-steward/releases/tag/v3.1.0-rc.2): native amd64 DEB, executable ZIP/TGZ, exact corresponding source, verification ZIP and canonical checksums. [Receipt](releases/3.1.0-rc.2.json) records exact sizes and digests. Historical assets remain immutable.
+
+## Working routes and retained failures
+
+Git fetch works in this environment; CLI push lacks a noninteractive credential. Connected GitHub tree/commit/ref operations were used for source and verified against the exact local tree. The authenticated browser release form supported all six binary/source/evidence/checksum attachments. Do not access stored secrets or invent credentials to reuse a route.
+
+The initial offline APT `--no-download` invocation failed before upgrade. Preserve its evidence; permit local-file acquisition with remote sources disabled in the isolated guest. Do not weaken dependency checks, force a downgrade or hide the failed attempt. The corrected complete installation matrix passed with unchanged package bytes.
+
+A transient upstream error after publishing was resolved by one GET reload and independently checked release/tag metadata. Always verify publication before retrying a mutation. The public release tag is the application checkpoint above, not an automatically generated draft identifier.
+
+## Continuing constraints
+
+Read AGENTS.md, the blueprint and source/validation records. Continue native C++17/Qt development with the approved Precision/Observatory/Forge interface. Keep `[skip ci]`; GitHub Actions and CircleCI remain disabled. Application builds, tests, installers and system mutations run only in a real isolated VM. Use immutable input snapshots and per-job exit markers; never promote an old success marker.
+
+Physical Mint 22.3 hardware, stock distribution kernels, Wayland, general PolicyKit certification and live optional-utility hardware measurements remain unverified. Automatic tuning, forced HDD sleep, browser downgrade/update blocking, arbitrary archive installation and automatic shortcut/GRUB changes are deferred decisions, not hidden functionality. Manual release checking is not an automatic installer/updater. New reference sources need a fresh hash/deduplication and safety mapping before native integration.
