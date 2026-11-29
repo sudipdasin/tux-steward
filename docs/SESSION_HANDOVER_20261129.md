@@ -2,6 +2,8 @@
 
 The Computer Maintenance source-integration batch is complete. Fetch the current remote `main` before work; older local `main`, alpha and release-candidate worktrees can predate the maintained source. The repository is `sudipdasin/tux-steward`.
 
+The old local main at `13669e6` belonged to unrelated historical Git ancestry. Its committed history was preserved locally as `archive/pre-syspulse-main-13669e6`, and a clean local main was created to track the authoritative remote. No unrelated-history merge, history deletion or force push was used. Do not confuse that archive with the maintained application checkpoint.
+
 - Published application: **3.1.0-rc.2**, immutable tag `v3.1.0-rc.2`, commit `d64f64a36038946cce8cd1f11577232fb9cb7e77`, tree `872501585e5fde1823a51c081bf00f1b3dc7b86a`.
 - The frozen build input commit `f2c38ab1c433849b1b0c2832b9fdc77b83f351ca` has the identical complete Git tree. Publication/receipt documentation follows without modifying application/header/test/CMake files.
 - Reviewed all 35 current attachments/project-source files: 28 unique contents and seven duplicates. See [inventory](SOURCE_INVENTORY_20261129.json) and [source decisions](SOURCE_INTEGRATION_20261129.md). Private originals remain reference inputs and must not be imported or executed.
