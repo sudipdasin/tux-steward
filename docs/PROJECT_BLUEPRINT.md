@@ -1,5 +1,8 @@
 # SysPulse project blueprint
 
+Current continuation: **3.2.0-beta.1** is merged and verified, with 15 direct C++ diagnostics, three explicitly reviewed native presets, 34 passing suites and dual-VM install/XFCE evidence. [Execution receipt](NATIVE_DIAGNOSTICS_VALIDATION_20261130.md); [six-file draft receipt](releases/3.2.0-beta.1-draft.json). Final public publication is pending the automatic approval review gate; current published downloads remain rc.2.
+
+
 Owner directive updated: 26 November 2026. Maintained repository: `sudipdasin/tux-steward`. SysPulse is the XFCE-first C++17/Qt successor to Tux Steward. Developer credit remains Sudip Das; the application is GPL-3.0-or-later.
 
 ## Standing release authorization

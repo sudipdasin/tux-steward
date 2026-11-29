@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "status": "verified draft; public publication pending automatic approval review",
+  "release_id": 462680564,
+  "tag": "v3.2.0-beta.1",
+  "draft": true,
+  "source_commit": "43cef7c449949ac8ab36b4c7bc8854426668bf75",
+  "source_tree": "f19802ae271b9b6e6c62c7cab050668c75d31f42",
+  "draft_url": "https://github.com/sudipdasin/tux-steward/releases/edit/untagged-8fcfbc86301ceb130f23",
+  "assets": [
+    {
+      "name": "SHA256SUMS",
+      "size": 546,
+      "sha256": "c0187901c8c4aa4e8352c4a42795f8db49cf3a5e7c03e8cdc801ced207e4d518"
+    },
+    {
+      "name": "syspulse-3.2.0-beta.1-source.tar.gz",
+      "size": 325494,
+      "sha256": "42d968ba3001e26164ee3a9cf22582392f5fb546e166a55fc06cddf7469f6122"
+    },
+    {
+      "name": "syspulse-3.2.0-beta.1-verification.zip",
+      "size": 1838126,
+      "sha256": "af76f46c0d93207e7ee1b752dda0b414469f6c62db8df80b2c0397c2db401f3a"
+    },
+    {
+      "name": "syspulse-3.2.0-beta.1-x86_64-ubuntu-22.04.deb",
+      "size": 1033900,
+      "sha256": "43e692ebd447f5bc2c89d6d8ab251098b1613ef87ac13c1a5ba49a9b24efdecf"
+    },
+    {
+      "name": "syspulse-3.2.0-beta.1-x86_64-ubuntu-22.04.tar.gz",
+      "size": 1032651,
+      "sha256": "80825052b103b57d8d5ad2f532ece626a40e1ea5f60a8d7df11b6b4e62c6c215"
+    },
+    {
+      "name": "syspulse-3.2.0-beta.1-x86_64-ubuntu-22.04.zip",
+      "size": 1040672,
+      "sha256": "42a60d178e9a6719bb821ef68ed33866c3f91a03a337c2851572385494417bd7"
+    }
+  ],
+  "all_six_server_sizes_and_sha256_match": true
+}

@@ -1,5 +1,14 @@
 # Release validation status
 
+## Verified 3.2.0-beta.1 candidate — publication pending
+
+The native development version has passed 34/34 suites, both Ubuntu 22.04/24.04 install and XFCE launch matrices, actual installed-helper checks, 17 real user-timer checks and controlled real PolicyKit allow/deny/cancel. Fifteen diagnostics now read kernel/sysfs interfaces directly in C++; all 57 tools and five ELF executables are preserved.
+
+All six release artifacts are uploaded to the [owner-visible completed draft](https://github.com/sudipdasin/tux-steward/releases/edit/untagged-8fcfbc86301ceb130f23). Their server sizes and SHA256 digests match the prepared files: [draft receipt](releases/3.2.0-beta.1-draft.json). Automatic approval review rejected the final Publish action because the available transcript did not explicitly authorize public publication; the explicit publication question is pending. Do not present the candidate as publicly released or substitute a guessed public tag/download link. The current published rc.2 links below remain valid.
+
+See [actual native validation](NATIVE_DIAGNOSTICS_VALIDATION_20261130.md) for results, corrected fixture failures and remaining physical Mint/hardware, owner desktop authorization, Wayland and signed-update limits.
+
+
 Checked 2026-11-29.
 
 ## 3.1.0-rc.2: source integration published and verified

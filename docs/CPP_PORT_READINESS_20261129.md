@@ -1,5 +1,8 @@
 # C++ port and development readiness
 
+> Superseding native development checkpoint: [3.2.0-beta.1 validation](NATIVE_DIAGNOSTICS_VALIDATION_20261130.md), 30 November 2026. Fifteen utility-backed checks now use direct compiled kernel readers. The native runtime finding below remains valid; the newer candidate is merged and tested, with public publication pending approval review.
+
+
 Audited 29 November 2026 against maintained source `e9ca471a39ade3a65db5302fd0ac4741322a0906` and published application `3.1.0-rc.2` (`d64f64a36038946cce8cd1f11577232fb9cb7e77`).
 
 **The original Python application's runtime port is complete. Native C++ development can continue from main. No current port, build or active-branch merge blocker was found.** Stable hardware/authorization certification and unfinished roadmap features are separate work.

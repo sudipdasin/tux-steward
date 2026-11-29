@@ -1,5 +1,7 @@
 # SysPulse
 
+> Current development checkpoint (30 November 2026): **3.2.0-beta.1** adds 15 direct C++ kernel diagnostics, a native inspection CLI and three reviewed presets. All 34 suites and both VM install matrices passed; real user timers and controlled PolicyKit allow/deny/cancel passed. The six-file release draft is uploaded and server sizes/SHA256 verified. Public publication is waiting on the automatic approval review gate. The latest published release remains rc.2. See [executed native validation](docs/NATIVE_DIAGNOSTICS_VALIDATION_20261130.md).
+
 **XFCE-first Linux system tools · native C++17 / Qt5 · free and open source**
 
 SysPulse brings performance monitoring, startup and service management, desktop tools, and reviewed maintenance workflows into one white-and-crimson interface. It is the next major generation of the Tux Steward codebase, with the existing tested foundation retained.
