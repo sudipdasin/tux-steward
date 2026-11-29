@@ -55,7 +55,8 @@ int main(int argc,char** argv){QCoreApplication app(argc,argv);const auto args=a
         if(!bus.registerObject(path,&agent,QDBusConnection::ExportAllSlots))throw std::runtime_error("Cannot export the test authentication agent.");
         QProcess process;process.start(app.applicationFilePath(),{"--wait-exec",args[1]});
         if(!process.waitForStarted(5000))throw std::runtime_error("Cannot start waiting probe process.");
-        const Subject subject{"unix-process",{{"pid",uint(process.processId())},{"uid",uint(::geteuid())},{"start-time",QVariant::fromValue(startTicks(process.processId()))}}};
+        // pkexec authorizes its calling parent, which is this driver process.
+        const Subject subject{"unix-process",{{"pid",uint(::getpid())},{"uid",uint(::geteuid())},{"start-time",QVariant::fromValue(startTicks(::getpid()))}}};
         bool registered=false;
         if(args[1]=="cancel"){
             const auto reply=authority.call("RegisterAuthenticationAgent",QVariant::fromValue(subject),QString("C"),path);
