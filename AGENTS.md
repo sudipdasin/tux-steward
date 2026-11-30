@@ -13,3 +13,7 @@ SysPulse is an XFCE-first native C++ Linux system/administration suite built on 
 - Separate UI, collectors, planning, execution and reports. Use C++17 and the existing Qt foundation. Development tooling is separate from application runtime.
 
 - For new Computer Maintenance sources, inspect and hash/deduplicate reference inputs, map useful functions to guarded native workflows and document deferred behavior. Never execute uploaded all-in-one maintenance scripts as an ingestion step or copy private logs/configuration into source. Start from the current remote main and the latest handover; old local worktrees may predate the maintained release.
+
+
+## Mandatory Master CI source continuity (2026-12-01)
+Before source-dependent work, read [the fleet DNS-independent recovery policy](MASTER_CI_DNS_POLICY.md). If direct GitHub DNS or private-clone authentication fails, use the authorized connector and verified persistent project workspace; do not request a new PAT or repeat DNS troubleshooting. Require exact commit/tree, complete hash-verified bytes, clean checkout, Git fsck and project-specific tests; preserve scope, quota, privacy, history, release and no-Actions/no-CircleCI gates. Policy notice is staged for adoption; do not bypass owner authorization or project-specific restrictions.
