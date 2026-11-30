@@ -13,3 +13,7 @@ SysPulse is an XFCE-first native C++ Linux system/administration suite built on 
 - Separate UI, collectors, planning, execution and reports. Use C++17 and the existing Qt foundation. Development tooling is separate from application runtime.
 
 - For new Computer Maintenance sources, inspect and hash/deduplicate reference inputs, map useful functions to guarded native workflows and document deferred behavior. Never execute uploaded all-in-one maintenance scripts as an ingestion step or copy private logs/configuration into source. Start from the current remote main and the latest handover; old local worktrees may predate the maintained release.
+
+
+## Standing central backup policy (2026-12-01)
+The [central backup blueprint addendum](docs/CENTRAL_BACKUP_POLICY.md) is binding for repository and workspace recovery, reconciliation, merges and releases. Maintain verified local and centralized private online recovery copies. Existing stricter security and CI restrictions remain binding. Actual backup automation and upload verification are separate implementation gates.
