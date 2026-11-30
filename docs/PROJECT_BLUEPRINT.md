@@ -57,3 +57,7 @@ The owner confirmed Mint 22.3 XFCE 64-bit as the local target. Its Ubuntu 24.04 
 Keep VM source inputs fixed or use verified immutable snapshots. The source generator uses non-loose caching; separate real boots verified 148 checkpoint file hashes/read-only access and atomic replacement coherence. Preserve the corrected failed input-cache evidence and never promote a stale success marker. The short paused benchmark is an emulated endpoint observation, not a peak-memory or hardware guarantee.
 
 Alpha.2 remains an immutable earlier Ubuntu native preview. Alpha.1 remains a historical Debian 13 native build (libc6 >= 2.41 / Qt >= 5.15.15), which must not be presented as a Mint/Ubuntu download. Its separate portable preview still has bundled-runtime source-provenance work outstanding. Continue compatible-target, hardware and secure update work without silent system changes or prohibited hosted CI.
+
+
+## Standing central backup policy (2026-12-01)
+The [central backup blueprint addendum](CENTRAL_BACKUP_POLICY.md) is binding for repository and workspace recovery, reconciliation, merges and releases. Maintain verified local and centralized private online recovery copies. Existing stricter security and CI restrictions remain binding. Actual backup automation and upload verification are separate implementation gates.
